@@ -118,31 +118,12 @@
    Formato editorial 4:3
 ========================================= */
 
-#pdf-export-root {
-  display: none;
-}
-
 @media print {
 
-  .print-page {
-    width: 1024px !important;
-    height: 768px !important;
-    overflow: hidden !important;
+  @page {
+    size: 10.6667in 8in;
+    margin: 0;
   }
-
-  /* Evita fontes excessivamente finas */
-  .print-page p,
-  .print-page li {
-    -webkit-font-smoothing: antialiased;
-    text-rendering: geometricPrecision;
-  }
-
-  /* Preserva cores e fundos */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-}
 
   html,
   body {
@@ -159,10 +140,12 @@
     display: block !important;
   }
 
+  /* Esconde a interface do site durante a impressão */
   body.pdf-export > *:not(#pdf-export-root) {
     display: none !important;
   }
 
+  /* Área exclusiva de exportação */
   #pdf-export-root {
     display: block !important;
     width: 1024px !important;
@@ -170,6 +153,7 @@
     padding: 0 !important;
   }
 
+  /* Cada slide ocupa uma página */
   .print-page {
     display: block !important;
     position: relative !important;
@@ -199,12 +183,20 @@
     animation: none !important;
   }
 
+  /* Renderização dos textos */
+  .print-page p,
+  .print-page li {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  /* Preservação das cores e fundos */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-}
 
+}
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col justify-between overflow-hidden">
