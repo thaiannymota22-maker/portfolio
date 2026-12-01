@@ -112,6 +112,84 @@
         transform: translateY(0);
       }
     }
+    
+/* =========================================
+   PDF EXPORT — ENTRE ÓRBITAS
+   Formato editorial 4:3
+========================================= */
+
+#pdf-export-root {
+  display: none;
+}
+
+@media print {
+
+  @page {
+    size: 10.6666667in 8in;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 1024px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #10172B !important;
+  }
+
+  body {
+    display: block !important;
+  }
+
+  body.pdf-export > *:not(#pdf-export-root) {
+    display: none !important;
+  }
+
+  #pdf-export-root {
+    display: block !important;
+    width: 1024px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-page {
+    display: block !important;
+    position: relative !important;
+    width: 1024px !important;
+    height: 768px !important;
+    min-height: 768px !important;
+    max-height: 768px !important;
+    overflow: hidden !important;
+
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-page > div {
+    width: 1024px !important;
+    height: 768px !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .slide-fade {
+    animation: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col justify-between overflow-hidden">
@@ -138,6 +216,16 @@
 
     <!-- Action Controls -->
     <div class="flex items-center gap-2 shrink-0">
+      <button
+  id="btn-export-pdf"
+  type="button"
+  onclick="exportPDF()"
+  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#D87919] hover:bg-[#F08B2B] text-white transition-colors flex items-center gap-2"
+  title="Exportar portfólio em PDF"
+>
+  <span>↓</span>
+  <span class="hidden sm:inline">Exportar PDF</span>
+</button>
       <button id="btn-toggle-notes" type="button" onclick="toggleNotesDrawer()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#18223E] hover:bg-[#223056] text-[#F4F0E9] border border-white/10 transition-colors flex items-center gap-1.5" title="Notas de Direção de Arte">
         <svg class="w-3.5 h-3.5 text-[#00DCEB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
@@ -238,7 +326,8 @@
   <footer id="studio-footer" class="h-20 px-4 bg-[#0C1120] border-t border-white/10 flex items-center gap-2.5 overflow-x-auto shrink-0 z-30">
     <!-- Populated dynamically via JS -->
   </footer>
-
+<!-- PDF EXPORT AREA -->
+<div id="pdf-export-root"></div>
   <script>
     // =========================================================================
     // DATA MODEL: ALL 14 SLIDES WITH SEPARATED BI CASES + UNIFIED BEHAVIORAL
@@ -1765,6 +1854,55 @@
         `
       }
     ];
+
+// =========================================
+// PDF EXPORT — RENDERIZA OS 14 SLIDES
+// =========================================
+
+async function exportPDF() {
+  const printRoot = document.getElementById('pdf-export-root');
+
+  if (!printRoot) {
+    alert('Área de exportação não encontrada.');
+    return;
+  }
+
+  // Gera uma página independente para cada slide
+  printRoot.innerHTML = SLIDES_DATA.map(slide => `
+    <section class="print-page">
+      ${slide.render()}
+    </section>
+  `).join('');
+
+  // Ativa o modo de impressão
+  document.body.classList.add('pdf-export');
+
+  // Aguarda o carregamento das fontes
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+
+  // Aguarda o navegador concluir a renderização
+  await new Promise(resolve => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resolve);
+    });
+  });
+
+  // Abre a janela de impressão / salvar como PDF
+  window.print();
+}
+
+// Restaura o site depois da exportação
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('pdf-export');
+
+  const printRoot = document.getElementById('pdf-export-root');
+
+  if (printRoot) {
+    printRoot.innerHTML = '';
+  }
+});
 
     // =========================================================================
     // VIEWER STATE & NAVIGATION LOGIC
