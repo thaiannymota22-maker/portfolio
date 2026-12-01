@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENTRE ÓRBITAS · Thaianny Pacheco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #10172B;
+      --navy-card: #18223E;
+      --offwhite: #F4F0E9;
+      --offwhite-card: #E9E2D5;
+      --paper-border: #D2C9B8;
+      --cobalt: #254BCB;
+      --orange: #D87919;
+      --cyan: #00DCEB;
+      --lime: #76E342;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #090D18;
+      color: #F4F0E9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .paper-texture {
+      background-color: #F4F0E9;
+      background-image:
+        radial-gradient(rgba(16, 23, 43, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(37, 75, 203, 0.025) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .cosmos-texture {
+      background-color: #10172B;
+      background-image:
+        linear-gradient(to right, rgba(0, 220, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 220, 235, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .torn-paper {
+      clip-path: polygon(
+        0% 2%, 5% 0%, 12% 2%, 19% 0%, 27% 2%, 35% 0%, 44% 1.5%, 52% 0%, 61% 2%, 70% 0.5%, 79% 2%, 88% 0%, 95% 1.5%, 100% 0%,
+        98.5% 9%, 100% 18%, 99% 27%, 100% 36%, 98.5% 46%, 100% 56%, 99% 65%, 100% 75%, 98.5% 85%, 100% 94%, 99% 100%,
+        92% 98.5%, 83% 100%, 74% 98.5%, 65% 100%, 55% 98%, 46% 100%, 37% 98.5%, 28% 100%, 18% 98.5%, 9% 100%, 0% 98.5%,
+        1.5% 90%, 0% 80%, 1% 70%, 0% 60%, 1.5% 50%, 0% 40%, 1% 30%, 0% 20%, 1.5% 10%
+      );
+    }
+
+    ::-webkit-scrollbar {
+      height: 5px;
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(16, 23, 43, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 220, 235, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 220, 235, 0.65);
+    }
+
+    #slide-scaler {
+      width: 1024px;
+      height: 768px;
+      transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .slide-fade {
+      animation: slideEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideEnter {
+      from {
+        opacity: 0.35;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between overflow-hidden">
+
+  <!-- STUDIO TOP TOOLBAR -->
+  <header id="studio-header" class="h-14 px-4 md:px-6 bg-[#0C1120] border-b border-white/10 flex items-center justify-between gap-3 shrink-0 z-30">
+    <!-- Brand / Project Title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-[#10172B] border border-[#00DCEB]/40 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4 text-[#00DCEB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="12" cy="12" r="3" fill="#D87919" stroke="none"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(35 12 12)" stroke-opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <div class="flex items-center gap-2">
+          <span class="font-display text-sm md:text-base tracking-wide text-[#F4F0E9]">ENTRE ÓRBITAS</span>
+          <span class="hidden sm:inline-block font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-[#00DCEB]/10 text-[#00DCEB] border border-[#00DCEB]/30">4:3 EDITORIAL DECK</span>
+        </div>
+        <p class="text-[11px] text-slate-400 truncate">Portfólio Executivo · Thaianny Pacheco</p>
+      </div>
+    </div>
+
+    <!-- Mode Filter Pills (Prototype 4 vs Full 14) -->
+    <div class="flex items-center bg-[#10172B] p-1 rounded-xl border border-white/10 shrink-0">
+      <button id="btn-mode-proto" type="button" onclick="setViewMode('proto')" class="px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#76E342]"></span>
+        <span>Protótipo <span class="hidden sm:inline">(4 Chaves)</span></span>
+      </button>
+      <button id="btn-mode-full" type="button" onclick="setViewMode('full')" class="px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-[#254BCB] text-white shadow-sm">
+        <span>Deck Completo <span class="hidden sm:inline">(14 Slides)</span></span>
+      </button>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-toggle-notes" type="button" onclick="toggleNotesDrawer()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#18223E] hover:bg-[#223056] text-[#F4F0E9] border border-white/10 transition-colors flex items-center gap-1.5" title="Notas de Direção de Arte">
+        <svg class="w-3.5 h-3.5 text-[#00DCEB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        <span class="hidden md:inline">Direção de Arte</span>
+      </button>
+
+      <button type="button" onclick="toggleFullscreen()" class="p-2 rounded-lg bg-[#18223E] hover:bg-[#223056] text-[#F4F0E9] border border-white/10 transition-colors" title="Modo Apresentação (Tela Cheia)">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE AREA -->
+  <main class="relative flex-1 flex overflow-hidden">
+
+    <!-- CENTER STAGE WITH RESPONSIVE 4:3 SLIDE -->
+    <div id="stage-container" class="flex-1 relative flex items-center justify-center p-4 md:p-6 overflow-hidden">
+
+      <!-- Previous Slide Floating Button -->
+      <button id="btn-prev" type="button" onclick="prevSlide()" class="absolute left-3 md:left-6 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#10172B]/90 hover:bg-[#254BCB] text-[#F4F0E9] border border-white/15 shadow-lg flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none" aria-label="Slide anterior">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <!-- SCALED 1024x768 (4:3) CANVAS -->
+      <div id="slide-scaler" class="rounded-md overflow-hidden relative">
+        <div id="slide-root" class="w-full h-full"></div>
+      </div>
+
+      <!-- Next Slide Floating Button -->
+      <button id="btn-next" type="button" onclick="nextSlide()" class="absolute right-3 md:right-6 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#10172B]/90 hover:bg-[#254BCB] text-[#F4F0E9] border border-white/15 shadow-lg flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none" aria-label="Próximo slide">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+
+      <!-- Slide Counter Pill (Bottom Right of Stage) -->
+      <div id="stage-pill" class="absolute bottom-3 right-4 z-20 px-3 py-1 rounded-full bg-[#10172B]/90 border border-white/15 font-mono-tech text-[11px] text-slate-300 flex items-center gap-2">
+        <span id="slide-indicator" class="text-[#00DCEB] font-bold">01 / 14</span>
+        <span class="text-white/20">|</span>
+        <span class="hidden sm:inline text-slate-400">Setas ← → para navegar</span>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE ART DIRECTION RATIONALE DRAWER -->
+    <aside id="notes-drawer" class="w-80 md:w-96 bg-[#0C1120] border-l border-white/10 p-5 overflow-y-auto shrink-0 hidden flex-col justify-between z-20">
+      <div>
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+          <div>
+            <span class="font-mono-tech text-[10px] tracking-widest text-[#00DCEB] uppercase">DIREÇÃO DE ARTE · RACIONAL</span>
+            <h3 id="note-slide-title" class="font-display text-lg text-[#F4F0E9] mt-0.5">01. Capa</h3>
+          </div>
+          <button type="button" onclick="toggleNotesDrawer()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-4 text-xs leading-relaxed text-slate-300">
+          <div class="p-3 rounded-xl bg-[#10172B] border border-white/10">
+            <div class="font-mono-tech text-[10px] text-[#D87919] uppercase mb-1">Atmosfera & Paleta</div>
+            <p id="note-palette"></p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#10172B] border border-white/10">
+            <div class="font-mono-tech text-[10px] text-[#00DCEB] uppercase mb-1">Arquitetura & Storytelling</div>
+            <p id="note-rationale"></p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#10172B] border border-white/10">
+            <div class="font-mono-tech text-[10px] text-[#76E342] uppercase mb-1">Refinamentos Aplicados</div>
+            <p id="note-fixes"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10">
+        <div class="font-mono-tech text-[10px] text-slate-400 mb-2">TOKENS CROMÁTICOS DO SISTEMA</div>
+        <div class="grid grid-cols-6 gap-1.5">
+          <div class="h-6 rounded bg-[#10172B] border border-white/20" title="#10172B Azul-Marinho"></div>
+          <div class="h-6 rounded bg-[#F4F0E9] border border-white/20" title="#F4F0E9 Off-White"></div>
+          <div class="h-6 rounded bg-[#254BCB]" title="#254BCB Azul Cobalto"></div>
+          <div class="h-6 rounded bg-[#D87919]" title="#D87919 Laranja Queimado"></div>
+          <div class="h-6 rounded bg-[#00DCEB]" title="#00DCEB Ciano Elétrico"></div>
+          <div class="h-6 rounded bg-[#76E342]" title="#76E342 Verde-Limão"></div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- BOTTOM FILMSTRIP NAVIGATION -->
+  <footer id="studio-footer" class="h-20 px-4 bg-[#0C1120] border-t border-white/10 flex items-center gap-2.5 overflow-x-auto shrink-0 z-30">
+    <!-- Populated dynamically via JS -->
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: ALL 14 SLIDES WITH SEPARATED BI CASES + UNIFIED BEHAVIORAL
+    // =========================================================================
+    const SLIDES_DATA = [
+      {
+        num: "01",
+        isProto: true,
+        protoLabel: "PROTÓTIPO 1/4",
+        theme: "dark",
+        shortTitle: "Capa · Entre Órbitas",
+        notePalette: "Fundo Azul-Marinho Profundo (#10172B) com tipografia monumental Off-White (#F4F0E9), filete estrutural Laranja Queimado (#D87919) e cartografia celeste em Ciano Elétrico (#00DCEB) e Verde-Limão (#76E342).",
+        noteRationale: "Assimetria editorial de alto contraste. O bloco tipográfico à esquerda ancora a autoridade executiva, enquanto o diagrama orbital à direita traduz o conceito 'Entre Órbitas' como observatório científico.",
+        noteFixes: "Estrutura completa de 14 slides preservando a hierarquia monumental da abertura.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] relative overflow-hidden p-12 flex flex-col justify-between slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5 z-10">
+              <div class="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#00DCEB]">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#76E342]"></span>
+                <span>OBS.01 // PORTFÓLIO AUTORAL · ENTRE ÓRBITAS</span>
+              </div>
+              <div class="font-mono-tech text-[11px] tracking-[0.14em] text-slate-400">
+                COORD. 22°54'S · DADOS, COMPORTAMENTO & NEGÓCIOS
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 items-center my-auto z-10">
+              <div class="col-span-7 pr-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono-tech text-[10px] tracking-[0.15em] text-[#F4F0E9]/80 mb-5">
+                  <span class="text-[#D87919]">✦</span> PENSAMENTO SISTÊMICO & CLAREZA EXECUTIVA
+                </div>
+
+                <h1 class="font-display text-[108px] leading-[0.86] font-bold tracking-tight text-[#F4F0E9] mb-6">
+                  THAIANNY<br/>PACHECO
+                </h1>
+
+                <div class="w-full h-[3px] bg-[#D87919] rounded-full mb-4"></div>
+
+                <p class="font-mono-tech text-[11.5px] tracking-[0.11em] text-[#00DCEB] uppercase font-medium mb-9">
+                  BUSINESS ANALYSIS · EXECUTIVE PRESENTATIONS · DADOS, PROCESSOS & INSIGHTS
+                </p>
+
+                <p class="text-[22px] leading-[1.38] font-normal text-[#F4F0E9]/95 max-w-[520px]">
+                  Conecto <span class="text-[#00DCEB] font-semibold">dados, processos e comportamento</span> para transformar problemas complexos em decisões claras.
+                </p>
+              </div>
+
+              <div class="col-span-5 relative flex items-center justify-center">
+                <svg viewBox="0 0 420 460" class="w-full h-auto overflow-visible">
+                  <defs>
+                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#00DCEB" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#10172B" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <circle cx="220" cy="230" r="190" fill="url(#coreGlow)"/>
+                  <circle cx="220" cy="230" r="205" fill="none" stroke="#00DCEB" stroke-width="0.8" stroke-opacity="0.32" stroke-dasharray="3 5"/>
+                  <circle cx="220" cy="230" r="152" fill="none" stroke="#00DCEB" stroke-width="1" stroke-opacity="0.45"/>
+                  <circle cx="220" cy="230" r="96" fill="none" stroke="#254BCB" stroke-width="1.2" stroke-opacity="0.85"/>
+                  <circle cx="220" cy="230" r="46" fill="none" stroke="#00DCEB" stroke-width="1" stroke-opacity="0.7"/>
+
+                  <line x1="220" y1="10" x2="220" y2="450" stroke="#00DCEB" stroke-width="0.75" stroke-opacity="0.28"/>
+                  <line x1="10" y1="230" x2="420" y2="230" stroke="#00DCEB" stroke-width="0.75" stroke-opacity="0.28"/>
+                  <line x1="214" y1="25" x2="226" y2="25" stroke="#00DCEB" stroke-width="1.2"/>
+                  <line x1="214" y1="435" x2="226" y2="435" stroke="#00DCEB" stroke-width="1.2"/>
+                  <line x1="15" y1="224" x2="15" y2="236" stroke="#00DCEB" stroke-width="1.2"/>
+
+                  <ellipse cx="220" cy="230" rx="185" ry="68" transform="rotate(-38 220 230)" fill="none" stroke="#00DCEB" stroke-width="1.35" stroke-opacity="0.85"/>
+                  <ellipse cx="220" cy="230" rx="185" ry="68" transform="rotate(38 220 230)" fill="none" stroke="#00DCEB" stroke-width="1.15" stroke-opacity="0.6"/>
+                  <ellipse cx="220" cy="230" rx="135" ry="44" transform="rotate(-12 220 230)" fill="none" stroke="#D87919" stroke-width="1" stroke-opacity="0.65" stroke-dasharray="4 4"/>
+
+                  <polyline points="325,75 375,112 355,165 398,195" fill="none" stroke="#00DCEB" stroke-width="1.1" stroke-opacity="0.75"/>
+                  <circle cx="325" cy="75" r="3.5" fill="#10172B" stroke="#00DCEB" stroke-width="1.5"/>
+                  <circle cx="375" cy="112" r="4" fill="#D87919"/>
+                  <circle cx="355" cy="165" r="3" fill="#10172B" stroke="#00DCEB" stroke-width="1.5"/>
+                  <circle cx="398" cy="195" r="3.5" fill="#76E342"/>
+
+                  <polyline points="335,355 372,332 395,368" fill="none" stroke="#00DCEB" stroke-width="1" stroke-opacity="0.65"/>
+                  <circle cx="335" cy="355" r="3" fill="#00DCEB"/>
+                  <circle cx="372" cy="332" r="3.5" fill="#10172B" stroke="#76E342" stroke-width="1.5"/>
+                  <circle cx="395" cy="368" r="2.5" fill="#00DCEB"/>
+
+                  <circle cx="220" cy="230" r="18" fill="#10172B" stroke="#D87919" stroke-width="1.8"/>
+                  <line x1="211" y1="221" x2="229" y2="239" stroke="#76E342" stroke-width="2"/>
+                  <line x1="229" y1="221" x2="211" y2="239" stroke="#76E342" stroke-width="2"/>
+
+                  <path d="M122 65 L125 75 L135 78 L125 81 L122 91 L119 81 L109 78 L119 75 Z" fill="#00DCEB"/>
+                  <path d="M62 205 L64 211 L70 213 L64 215 L62 221 L60 215 L54 213 L60 211 Z" fill="#00DCEB" fill-opacity="0.85"/>
+                  <path d="M368 402 L370 409 L377 411 L370 413 L368 420 L366 413 L359 411 L366 409 Z" fill="#76E342"/>
+                  <circle cx="145" cy="88" r="2" fill="#76E342"/>
+
+                  <text x="232" y="32" fill="#00DCEB" font-family="JetBrains Mono" font-size="9" opacity="0.75">N · 00°</text>
+                  <text x="315" y="63" fill="#F4F0E9" font-family="JetBrains Mono" font-size="8.5" opacity="0.65">SYS.CONEXÃO</text>
+                  <text x="68" y="388" fill="#00DCEB" font-family="JetBrains Mono" font-size="8.5" opacity="0.65">ÓRBITA // 01–14</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.14em] text-slate-400 z-10">
+              <span>ED. 2026 // BRASIL & INTERNACIONAL</span>
+              <span class="text-[#F4F0E9]/70">01 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "02",
+        isProto: false,
+        theme: "light",
+        shortTitle: "Sumário · Mapa da Jornada",
+        notePalette: "Predominância Off-White editorial (#F4F0E9) com tipografia Azul-Marinho (#10172B), numeração em Azul Cobalto (#254BCB) e destaque laranja nos marcos de projeto.",
+        noteRationale: "Carta de navegação celeste atualizada para os 14 capítulos: separa explicitamente o Case 04 (Painel de Billing & Operação) do Case 05 (PBI Orçamentário & Portfólio PDID), mantendo o Case 06 (Raio-X da Burocracia) e o bloco autoral/comportamental.",
+        noteFixes: "Índice completo com os 14 capítulos e 6 cases reais.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-3">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">OBS.02 // MAPA DA JORNADA</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-[#10172B]/60">ARQUITETURA NARRATIVA · 14 CAPÍTULOS</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-center">
+              <div class="col-span-4 flex flex-col justify-between h-full py-2">
+                <div>
+                  <span class="font-hand text-2xl text-[#D87919] block mb-1">índice de navegação</span>
+                  <h2 class="font-display text-[76px] leading-[0.88] font-bold text-[#10172B] mb-5">
+                    POR<br/>AQUI<br/>TEM
+                  </h2>
+                  <p class="text-sm leading-relaxed text-[#10172B]/80">
+                    Uma leitura estruturada em atos: de quem eu sou e como penso até 6 casos reais onde dados, processos e comportamento humano viram decisão.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#E9E2D5]/80 border border-[#D2C9B8] mt-6">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono-tech text-[9.5px] tracking-wider text-[#254BCB] font-bold">SISTEMA DE LEITURA</span>
+                    <span class="text-[#D87919] text-xs">✦</span>
+                  </div>
+                  <svg viewBox="0 0 220 72" class="w-full h-14">
+                    <line x1="18" y1="52" x2="68" y2="24" stroke="#254BCB" stroke-width="1.4"/>
+                    <line x1="68" y1="24" x2="132" y2="42" stroke="#254BCB" stroke-width="1.4"/>
+                    <line x1="132" y1="42" x2="198" y2="18" stroke="#D87919" stroke-width="1.6"/>
+                    <circle cx="18" cy="52" r="4.5" fill="#10172B"/>
+                    <circle cx="68" cy="24" r="4.5" fill="#254BCB"/>
+                    <circle cx="132" cy="42" r="5" fill="#D87919"/>
+                    <circle cx="198" cy="18" r="5.5" fill="#10172B" stroke="#00DCEB" stroke-width="2"/>
+                    <text x="10" y="68" fill="#10172B" font-family="JetBrains Mono" font-size="7.5">IDENTIDADE</text>
+                    <text x="58" y="13" fill="#254BCB" font-family="JetBrains Mono" font-size="7.5">SISTEMA</text>
+                    <text x="115" y="60" fill="#D87919" font-family="JetBrains Mono" font-size="7.5">CASES 01–06</text>
+                    <text x="168" y="36" fill="#10172B" font-family="JetBrains Mono" font-size="7.5">AUTORAL</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="col-span-8 bg-white/60 rounded-2xl border border-[#D2C9B8] p-5 relative">
+                <div class="grid grid-cols-2 gap-x-6 gap-y-2">
+                  ${[
+                    { n: "03", title: "Sobre a Thay", sub: "Além do currículo & repertório" },
+                    { n: "04", title: "Por onde andei", sub: "Ternium, Aegea & Positivo S+" },
+                    { n: "05", title: "O que eu faço na prática", sub: "6 frentes conectadas em órbita" },
+                    { n: "06", title: "Case 01 · Workshop executivo", sub: "Do papo solto ao plano de ação" },
+                    { n: "07", title: "Case 01 · Toca do coelho", sub: "Ajuste de comunicação entre times" },
+                    { n: "08", title: "Case 02 · Matriz de riscos", sub: "Priorização colaborativa com trainees" },
+                    { n: "09", title: "Case 03 · One pages executivos", sub: "Tradução de nuvem & infra sem jargão" },
+                    { n: "10", title: "Case 04 · Painel de Billing", sub: "Faturamento, terceiros, ranking & NPS" },
+                    { n: "11", title: "Case 05 · PBI Orçamentário PDID", sub: "Resgate executivo CAPEX & OPEX" },
+                    { n: "12", title: "Case 06 · Raio-X da burocracia", sub: "Diagnóstico de fluxo (+21 dias)" },
+                    { n: "13", title: "Autoral & Comportamento", sub: "Neurociência (TEA) & Workshop Assédio" },
+                    { n: "14", title: "Bora tirar ideias do ruído?", sub: "Próximos passos & contatos" }
+                  ].map(item => `
+                    <div class="flex items-start gap-2.5 py-1.5 border-b border-[#D2C9B8]/70">
+                      <div class="w-7 h-7 rounded-lg bg-[#E9E2D5] text-[#254BCB] font-mono-tech text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        ${item.n}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-bold text-[12px] text-[#10172B] leading-tight">${item.title}</div>
+                        <p class="text-[10.5px] text-[#10172B]/70 leading-snug mt-0.5">${item.sub}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60">
+              <span>THAIANNY PACHECO // PORTFÓLIO</span>
+              <span class="font-bold text-[#10172B]">02 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "03",
+        isProto: true,
+        protoLabel: "PROTÓTIPO 2/4",
+        theme: "light",
+        shortTitle: "Eu sou a Thay · Identidade",
+        notePalette: "Base Off-White (#F4F0E9) com colagem editorial: borda de papel rasgado, fita translúcida em Ciano Elétrico (#00DCEB), marca-texto em Verde-Limão (#76E342) e notas manuscritas.",
+        noteRationale: "Une a maturidade de um perfil executivo com a curiosidade investigativa da Thay. O diagrama de constelação inferior mostra que Economia, Comportamento, Neurociência e Tecnologia formam um mesmo sistema.",
+        noteFixes: "Narrativa multidisciplinar completa.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-3 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">OBS.03 // QUEM ESTÁ POR TRÁS DO TRABALHO</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-[#10172B]/60">ECONOMIA · NEUROCIÊNCIA · DADOS & IA</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-7 my-auto items-center z-10">
+              <div class="col-span-7 flex flex-col justify-between">
+                <div class="relative mb-4">
+                  <div class="flex items-baseline gap-4">
+                    <h2 class="font-display text-[72px] leading-[0.88] font-bold text-[#10172B]">
+                      EU SOU<br/>A <span class="relative inline-block px-1">THAY.<span class="absolute bottom-1 left-0 w-full h-3 bg-[#76E342]/60 -z-10 rounded-sm"></span></span>
+                    </h2>
+                    <span class="font-hand text-2xl text-[#254BCB] -rotate-3">curiosa por natureza ✦</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-[13.5px] leading-[1.48] text-[#10172B]/90">
+                  <p>
+                    Sou <strong>economista de formação</strong>, especialista em <strong>Neurociência e Comportamento</strong>, e atualmente me especializando em <strong>Ciência de Dados e IA</strong>. Sou viciada em fazer as perguntas que ninguém fez antes de sair executando.
+                  </p>
+                  <p>
+                    Já passei por planejamento econômico, RH, mobilização de operações e tecnologia. Meu interesse nunca foi só pelas planilhas ou pelos slides, mas por <strong>como as pessoas pensam, filtram informação e tomam decisões</strong>.
+                  </p>
+                  <div class="p-3.5 rounded-xl bg-[#10172B] text-[#F4F0E9] border-l-4 border-[#D87919]">
+                    <p class="text-[13.5px] font-medium leading-snug">
+                      Meu trabalho é <span class="text-[#00DCEB] font-semibold">cortar o ruído</span>, estruturar a lógica e criar materiais que geram compreensão real.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#D2C9B8]">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono-tech text-[9.5px] tracking-widest text-[#10172B]/60 uppercase">SISTEMA DE PENSAMENTO CONECTADO</span>
+                    <span class="font-hand text-base text-[#D87919]">"mas por que isso funciona assim?"</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${[
+                      { label: "Economia", sub: "Rigor & trade-offs", color: "#254BCB" },
+                      { label: "Comportamento", sub: "Contexto humano", color: "#D87919" },
+                      { label: "Neurociência", sub: "Carga cognitiva", color: "#00DCEB" },
+                      { label: "Dados & Tech", sub: "Estrutura & clareza", color: "#76E342" }
+                    ].map(node => `
+                      <div class="px-2.5 py-2 rounded-lg bg-[#E9E2D5]/90 border border-[#D2C9B8] flex flex-col">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full" style="background:${node.color}"></span>
+                          <span class="font-bold text-[11px] text-[#10172B]">${node.label}</span>
+                        </div>
+                        <span class="text-[10px] text-[#10172B]/70 mt-0.5">${node.sub}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-5 relative flex items-center justify-center">
+                <svg viewBox="0 0 360 440" class="absolute inset-0 w-full h-full pointer-events-none">
+                  <circle cx="185" cy="220" r="168" fill="none" stroke="#254BCB" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.45"/>
+                  <ellipse cx="185" cy="220" rx="175" ry="62" transform="rotate(-28 185 220)" fill="none" stroke="#D87919" stroke-width="1.1" stroke-opacity="0.55"/>
+                  <path d="M325 58 L328 66 L336 69 L328 72 L325 80 L322 72 L314 69 L322 66 Z" fill="#254BCB"/>
+                </svg>
+
+                <div class="relative w-[295px] bg-white p-3 pb-5 shadow-xl torn-paper rotate-[1.5deg] border border-[#D2C9B8]">
+                  <div class="w-24 h-6 bg-[#00DCEB]/75 backdrop-blur-xs mx-auto -mt-4 mb-2 rotate-[-2deg] shadow-xs"></div>
+
+                  <div class="w-full h-[275px] rounded-xs overflow-hidden relative bg-gradient-to-b from-[#254BCB] via-[#3B6EE8] to-[#87B5F8] flex flex-col justify-end items-center">
+                    <svg viewBox="0 0 280 280" class="w-full h-full">
+                      <rect x="0" y="0" width="280" height="175" fill="#2E64D8"/>
+                      <rect x="0" y="175" width="280" height="105" fill="#1B46A8"/>
+                      <rect x="12" y="128" width="28" height="75" fill="#E9E2D5" opacity="0.85"/>
+                      <rect x="44" y="142" width="22" height="62" fill="#D2C9B8" opacity="0.8"/>
+                      <path d="M185 182 Q235 190 280 218 L280 280 L165 280 Z" fill="#E6D5B8" opacity="0.7"/>
+
+                      <circle cx="140" cy="84" r="34" fill="#2A1B14"/>
+                      <circle cx="114" cy="76" r="16" fill="#2A1B14"/>
+                      <circle cx="164" cy="74" r="16" fill="#2A1B14"/>
+                      <circle cx="126" cy="56" r="17" fill="#2A1B14"/>
+                      <circle cx="152" cy="56" r="17" fill="#2A1B14"/>
+                      <circle cx="108" cy="94" r="13" fill="#2A1B14"/>
+                      <circle cx="170" cy="92" r="13" fill="#2A1B14"/>
+
+                      <rect x="131" y="106" width="18" height="24" rx="6" fill="#C98A5B"/>
+                      <ellipse cx="142" cy="88" rx="22" ry="26" fill="#D69768"/>
+                      <circle cx="136" cy="87" r="7.5" fill="none" stroke="#F4F0E9" stroke-width="1.4"/>
+                      <circle cx="153" cy="87" r="7.5" fill="none" stroke="#F4F0E9" stroke-width="1.4"/>
+                      <line x1="143.5" y1="87" x2="145.5" y2="87" stroke="#F4F0E9" stroke-width="1.4"/>
+                      <path d="M142 100 Q148 104 153 99" fill="none" stroke="#8F3A2B" stroke-width="1.8" stroke-linecap="round"/>
+
+                      <path d="M106 130 L174 130 L168 205 L112 205 Z" fill="#F4F0E9"/>
+                      <path d="M126 130 L140 156 L154 130" fill="#D69768"/>
+                      <circle cx="140" cy="166" r="2" fill="#B8AFA0"/>
+                      <circle cx="140" cy="178" r="2" fill="#B8AFA0"/>
+                      <circle cx="140" cy="190" r="2" fill="#B8AFA0"/>
+
+                      <path d="M106 132 L92 215 L106 218 L115 152 Z" fill="#D69768"/>
+                      <path d="M174 132 L188 215 L174 218 L165 152 Z" fill="#D69768"/>
+
+                      <path d="M112 205 L168 205 L184 280 L96 280 Z" fill="#D92B2B"/>
+                      <line x1="130" y1="205" x2="124" y2="280" stroke="#B31E1E" stroke-width="1.5"/>
+                      <line x1="152" y1="205" x2="158" y2="280" stroke="#B31E1E" stroke-width="1.5"/>
+                    </svg>
+
+                    <div class="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1.5 rounded bg-[#10172B]/85 backdrop-blur-xs text-[#F4F0E9] flex items-center justify-between">
+                      <span class="font-mono-tech text-[9px] tracking-wider text-[#00DCEB]">FIG.03 // THAIANNY PACHECO</span>
+                      <span class="font-hand text-sm text-[#76E342]">além do currículo</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-2.5 px-1 flex items-center justify-between">
+                    <span class="font-hand text-lg text-[#10172B] leading-none">investigação + empatia = clareza</span>
+                    <span class="font-mono-tech text-[9px] text-[#D87919] font-bold">25Y · RJ/BR</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60 z-10">
+              <span>PERFIL MULTIDISCIPLINAR // CONEXÃO DE SISTEMAS</span>
+              <span class="font-bold text-[#10172B]">03 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "04",
+        isProto: false,
+        theme: "light",
+        shortTitle: "Por onde andei · Trajetória",
+        notePalette: "Off-White editorial (#F4F0E9) com trajetória ascendente em Azul Cobalto (#254BCB) e Laranja Queimado (#D87919), diferenciando as três experiências.",
+        noteRationale: "A trajetória é apresentada como evolução de repertório: do rigor econômico, People Analytics e workshops comportamentais na Ternium à mobilização em time na Aegea, chegando à ponte entre tecnologia e decisão executiva na Positivo S+.",
+        noteFixes: "Trajetória conectada entre Ternium, Aegea e Positivo S+.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-3 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">OBS.04 // REPERTÓRIO & EVOLUÇÃO</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-[#10172B]/60">TRAJETÓRIA CONECTADA</span>
+            </div>
+
+            <div class="flex items-end justify-between mt-2 z-10">
+              <div>
+                <h2 class="font-display text-[68px] leading-[0.9] font-bold text-[#10172B]">
+                  POR ONDE ANDEI...
+                </h2>
+              </div>
+              <p class="text-sm text-[#10172B]/75 max-w-xs text-right leading-snug">
+                Cada passagem adicionou uma lente complementar para resolver problemas complexos.
+              </p>
+            </div>
+
+            <div class="relative my-auto pt-4 z-10">
+              <svg viewBox="0 0 920 70" class="w-full h-14 mb-2 overflow-visible">
+                <path d="M 140 55 Q 460 5 780 35" fill="none" stroke="#254BCB" stroke-width="2" stroke-dasharray="5 5"/>
+                <circle cx="140" cy="55" r="8" fill="#F4F0E9" stroke="#254BCB" stroke-width="3"/>
+                <circle cx="460" cy="21" r="8" fill="#F4F0E9" stroke="#D87919" stroke-width="3"/>
+                <circle cx="780" cy="35" r="9" fill="#10172B" stroke="#00DCEB" stroke-width="3"/>
+                <text x="140" y="38" text-anchor="middle" fill="#254BCB" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">ETAPA 01 · DADOS & RH</text>
+                <text x="460" y="8" text-anchor="middle" fill="#D87919" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">ETAPA 02 · AMBIGUIDADE & CAMPO</text>
+                <text x="780" y="18" text-anchor="middle" fill="#10172B" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">ETAPA 03 · TECH & GOVERNANÇA</text>
+              </svg>
+
+              <div class="grid grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-white/85 border border-[#D2C9B8] p-6 flex flex-col justify-between shadow-xs">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded bg-[#254BCB]/10 text-[#254BCB]">01 // INDÚSTRIA</span>
+                      <span class="text-[#254BCB] text-sm">✦</span>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-[#10172B] tracking-tight mb-1">
+                      TERNIUM BRASIL
+                    </h3>
+                    <p class="text-xs font-bold text-[#254BCB] uppercase tracking-wide mb-4">
+                      Planejamento Econômico & People Analytics
+                    </p>
+                    <p class="text-[13.5px] leading-relaxed text-[#10172B]/85">
+                      Consolidei rigor analítico, cruzei dados de pessoas e diversidade e conduzi workshops de conscientização em ambiente industrial.
+                    </p>
+                  </div>
+                  <div class="mt-6 pt-3 border-t border-[#D2C9B8]/70 font-mono-tech text-[10px] text-[#10172B]/60">
+                    BASE: DADOS ECONÔMICOS, RH & CULTURA
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white/85 border border-[#D2C9B8] p-6 flex flex-col justify-between shadow-xs">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded bg-[#D87919]/15 text-[#D87919]">02 // INFRAESTRUTURA</span>
+                      <span class="text-[#D87919] text-sm">✦</span>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-[#10172B] tracking-tight mb-1">
+                      AEGEA SANEAMENTO
+                    </h3>
+                    <p class="text-xs font-bold text-[#D87919] uppercase tracking-wide mb-4">
+                      Trainee de Projetos & Operações
+                    </p>
+                    <p class="text-[13.5px] leading-relaxed text-[#10172B]/85">
+                      Atuei em time com outros trainees na mobilização de concessões no Piauí e no Pará, negociando e construindo critérios sem histórico prévio.
+                    </p>
+                  </div>
+                  <div class="mt-6 pt-3 border-t border-[#D2C9B8]/70 font-mono-tech text-[10px] text-[#10172B]/60">
+                    BASE: ESTRUTURAÇÃO EM TIME (PI & PA)
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-[#10172B] text-[#F4F0E9] border border-[#10172B] p-6 flex flex-col justify-between shadow-md">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded bg-[#00DCEB]/15 text-[#00DCEB]">03 // TECNOLOGIA</span>
+                      <span class="text-[#76E342] text-sm">✦</span>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-[#F4F0E9] tracking-tight mb-1">
+                      POSITIVO S+
+                    </h3>
+                    <p class="text-xs font-bold text-[#00DCEB] uppercase tracking-wide mb-4">
+                      Analista de Processos Jr. (Business Analyst)
+                    </p>
+                    <p class="text-[13.5px] leading-relaxed text-[#F4F0E9]/85">
+                      Estruturo painéis de Billing, BI orçamentário, diagnósticos de fluxo e apresentações executivas entre áreas técnicas de TI e lideranças.
+                    </p>
+                  </div>
+                  <div class="mt-6 pt-3 border-t border-white/15 font-mono-tech text-[10px] text-[#76E342]">
+                    ATUAL: PONTE TI & DECISÃO EXECUTIVA
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60 z-10">
+              <span>REPERTÓRIO MULTIDISCIPLINAR</span>
+              <span class="font-bold text-[#10172B]">04 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "05",
+        isProto: true,
+        protoLabel: "PROTÓTIPO 3/4",
+        theme: "dark",
+        shortTitle: "O que eu faço · Sistema Orbital",
+        notePalette: "Imersão total em Azul-Marinho Profundo (#10172B) com núcleo gravitacional em Laranja Queimado (#D87919) e órbitas em Ciano Elétrico (#00DCEB) conectando as 6 frentes de atuação.",
+        noteRationale: "Síntese visual do conceito 'Entre Órbitas': mostra que todas as entregas orbitam um mesmo núcleo (Análise de Negócios + Comportamento Humano + Design de Informação).",
+        noteFixes: "Diagrama orbital de 6 frentes.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] p-10 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#00DCEB] font-bold">OBS.05 // SISTEMA DE ATUAÇÃO</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-slate-400">6 FRENTES EM ÓRBITA DE UM NÚCLEO CENTRAL</span>
+            </div>
+
+            <div class="flex items-center justify-between mt-1.5 z-10">
+              <h2 class="font-display text-[48px] leading-none font-bold text-[#F4F0E9]">
+                MAS, AFINAL, O QUE EU FAÇO?
+              </h2>
+              <p class="text-[13px] text-[#00DCEB] max-w-sm text-right font-medium leading-snug">
+                Conecto análise de negócios, comportamento humano e design de informação.
+              </p>
+            </div>
+
+            <div class="relative flex-1 my-2 flex items-center justify-center">
+              <svg viewBox="0 0 940 520" class="absolute inset-0 w-full h-full pointer-events-none">
+                <circle cx="470" cy="260" r="115" fill="none" stroke="#00DCEB" stroke-width="1" stroke-opacity="0.35"/>
+                <circle cx="470" cy="260" r="185" fill="none" stroke="#00DCEB" stroke-width="0.8" stroke-dasharray="4 4" stroke-opacity="0.3"/>
+                <ellipse cx="470" cy="260" rx="340" ry="190" fill="none" stroke="#254BCB" stroke-width="1" stroke-opacity="0.45"/>
+
+                <line x1="385" y1="205" x2="290" y2="105" stroke="#00DCEB" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="290" cy="105" r="4" fill="#00DCEB"/>
+                <line x1="360" y1="260" x2="275" y2="260" stroke="#00DCEB" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="275" cy="260" r="4" fill="#D87919"/>
+                <line x1="385" y1="315" x2="290" y2="415" stroke="#00DCEB" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="290" cy="415" r="4" fill="#76E342"/>
+
+                <line x1="555" y1="205" x2="650" y2="105" stroke="#00DCEB" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="650" cy="105" r="4" fill="#00DCEB"/>
+                <line x1="580" y1="260" x2="665" y2="260" stroke="#00DCEB" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="665" cy="260" r="4" fill="#D87919"/>
+                <line x1="555" y1="315" x2="650" y2="415" stroke="#00DCEB" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="650" cy="415" r="4" fill="#76E342"/>
+              </svg>
+
+              <div class="w-full grid grid-cols-12 gap-4 items-center z-10">
+                <div class="col-span-4 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#18223E]/95 border border-[#00DCEB]/30">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg text-[#F4F0E9] tracking-wide">BUSINESS ANALYSIS</span>
+                      <span class="font-mono-tech text-[10px] text-[#00DCEB]">01</span>
+                    </div>
+                    <p class="text-[11.5px] leading-snug text-slate-300">
+                      Investigo o problema real, mapeio dependências e organizo cenários antes de propor soluções.
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-[#18223E]/95 border border-white/15">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg text-[#F4F0E9] tracking-wide">EXECUTIVE PRESENTATIONS</span>
+                      <span class="font-mono-tech text-[10px] text-[#D87919]">02</span>
+                    </div>
+                    <p class="text-[11.5px] leading-snug text-slate-300">
+                      Estruturo narrativas e comunicações entre áreas para ajudar lideranças a alinhar e decidir.
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-[#18223E]/95 border border-white/15">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg text-[#F4F0E9] tracking-wide">DATA STORYTELLING & BI</span>
+                      <span class="font-mono-tech text-[10px] text-[#76E342]">03</span>
+                    </div>
+                    <p class="text-[11.5px] leading-snug text-slate-300">
+                      Transformo painéis de Billing e orçamentos plurianuais em leitura executiva clara e acionável.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-span-4 flex items-center justify-center">
+                  <div class="w-56 h-56 rounded-full bg-[#10172B] border-2 border-[#00DCEB] shadow-[0_0_50px_rgba(0,220,235,0.2)] flex flex-col items-center justify-center text-center p-5 relative">
+                    <div class="absolute inset-2 rounded-full border border-dashed border-[#D87919]/60"></div>
+                    <span class="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#D87919] font-bold mb-1.5">NÚCLEO CENTRAL</span>
+                    <div class="font-display text-2xl leading-tight text-[#F4F0E9] mb-2">
+                      CLAREZA PARA DECISÃO
+                    </div>
+                    <p class="text-[11px] leading-snug text-[#00DCEB]">
+                      Negócios + Comportamento + Design da Informação
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-span-4 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#18223E]/95 border border-[#00DCEB]/30">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg text-[#F4F0E9] tracking-wide">MELHORIA DE PROCESSOS</span>
+                      <span class="font-mono-tech text-[10px] text-[#00DCEB]">04</span>
+                    </div>
+                    <p class="text-[11.5px] leading-snug text-slate-300">
+                      Diagnostico gargalos de fluxo, corto retrabalho e desenho ritos que tiram projetos do papel.
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-[#18223E]/95 border border-white/15">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg text-[#F4F0E9] tracking-wide">PONTE NEGÓCIO & TECH</span>
+                      <span class="font-mono-tech text-[10px] text-[#D87919]">05</span>
+                    </div>
+                    <p class="text-[11.5px] leading-snug text-slate-300">
+                      Traduzo entregas complexas de nuvem, infraestrutura e sistemas para linguagem de negócio.
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-[#18223E]/95 border border-white/15">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg text-[#F4F0E9] tracking-wide">IA COM CRITÉRIO</span>
+                      <span class="font-mono-tech text-[10px] text-[#76E342]">06</span>
+                    </div>
+                    <p class="text-[11.5px] leading-snug text-slate-300">
+                      Uso IA para acelerar pesquisa e síntese, mantendo o julgamento humano no comando.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.14em] text-slate-400 z-10">
+              <span>ARQUITETURA DE COMPETÊNCIAS</span>
+              <span class="text-[#F4F0E9]">05 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "06",
+        isProto: false,
+        theme: "light",
+        shortTitle: "Case 01 · Plano de Ação",
+        notePalette: "Off-White editorial (#F4F0E9) com destaque monumental em Azul-Marinho (#10172B) e Laranja Queimado (#D87919) para o número '36' e os 4 momentos lógicos.",
+        noteRationale: "Organiza a arquitetura de decisão do workshop executivo em duas colunas: à esquerda, a engenharia modular do artefato (36 telas em 4 estágios); à direita, o contexto real de alinhamento entre áreas técnicas e liderança.",
+        noteFixes: "Case 01 · Workshop Executivo.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-3">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">CASE 01 // WORKSHOP EXECUTIVO · ALINHAMENTO ENTRE ÁREAS</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-[#10172B]/60">ARQUITETURA DE DECISÃO</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-stretch">
+              <div class="col-span-6 flex flex-col justify-between">
+                <div>
+                  <h2 class="font-display text-[64px] leading-[0.88] font-bold text-[#10172B] mb-5">
+                    DO PAPO SOLTO AO PLANO DE AÇÃO
+                  </h2>
+                </div>
+
+                <div class="rounded-2xl bg-[#10172B] text-[#F4F0E9] p-6 relative overflow-hidden">
+                  <div class="flex items-center gap-5 mb-5">
+                    <div class="font-display text-[84px] leading-none font-bold text-[#D87919]">
+                      36
+                    </div>
+                    <div>
+                      <span class="font-mono-tech text-[10px] tracking-widest text-[#00DCEB] uppercase block mb-1">SISTEMA MODULAR</span>
+                      <p class="text-lg font-semibold leading-snug text-[#F4F0E9]">
+                        telas organizadas em 4 momentos lógicos
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-4 gap-2 pt-4 border-t border-white/15">
+                    ${[
+                      { step: "01", name: "ALINHAR", desc: "Escopo & papéis" },
+                      { step: "02", name: "DECIDIR", desc: "Escolhas claras" },
+                      { step: "03", name: "PLANEJAR", desc: "Donos & prazos" },
+                      { step: "04", name: "EXECUTAR", desc: "Ritual & ação" }
+                    ].map((s, idx) => `
+                      <div class="p-2.5 rounded-xl bg-[#18223E] border border-white/10">
+                        <span class="font-mono-tech text-[9.5px] ${idx === 1 ? 'text-[#D87919]' : 'text-[#00DCEB]'} font-bold">${s.step}</span>
+                        <div class="font-display text-base text-[#F4F0E9] mt-0.5">${s.name}</div>
+                        <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${s.desc}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-6 flex flex-col justify-between space-y-4">
+                <div class="p-5 rounded-2xl bg-white/85 border border-[#D2C9B8] flex-1 flex flex-col justify-center">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono-tech text-xs font-bold tracking-wider text-[#254BCB]">01 // DESAFIO</span>
+                    <span class="w-2 h-2 rounded-full bg-[#254BCB]"></span>
+                  </div>
+                  <p class="text-[14.5px] leading-relaxed text-[#10172B]">
+                    Reuniões entre times de operação, projetos e liderança geravam boas discussões sobre dores, mas terminavam sem responsáveis ou próximos passos definidos.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-[#E9E2D5] border-l-4 border-[#D87919] flex-1 flex flex-col justify-center">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono-tech text-xs font-bold tracking-wider text-[#D87919]">02 // INSIGHT</span>
+                    <span class="text-[#D87919] text-xs">✦</span>
+                  </div>
+                  <p class="text-[14.5px] leading-relaxed text-[#10172B] font-medium">
+                    Sem um roteiro visual de condução, o grupo se perde em detalhes rotineiros e evita fechar acordos de responsabilidade.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white/85 border border-[#D2C9B8] flex-1 flex flex-col justify-center">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono-tech text-xs font-bold tracking-wider text-[#10172B]">03 // ESTRATÉGIA & RESULTADO</span>
+                    <span class="w-2 h-2 rounded-full bg-[#76E342]"></span>
+                  </div>
+                  <p class="text-[14.5px] leading-relaxed text-[#10172B]">
+                    Criei um deck modular de 36 telas (alinhar, decidir, planejar e executar) que deu visibilidade a papéis, escopo e planos de ação com donos claros.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60">
+              <span>CASE 01 // GOVERNANÇA & CONDUÇÃO EXECUTIVA</span>
+              <span class="font-bold text-[#10172B]">06 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "07",
+        isProto: false,
+        theme: "dark",
+        shortTitle: "Case 01 · Toca do Coelho",
+        notePalette: "Fundo escuro (#10172B) contrastando a primeira versão de alerta/reprovação (Laranja Queimado #D87919) com a versão revisada de direcionamento positivo (Ciano Elétrico #00DCEB + Verde-Limão #76E342).",
+        noteRationale: "Conta o bastidor real da comunicação oficial de alinhamento de um time para outro, evidenciando o ajuste verbal e visual que destravou a reunião.",
+        noteFixes: "Case 01 · Bastidor real da Toca do Coelho.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#00DCEB] font-bold">CASE 01 // NEUROCIÊNCIA APLICADA À COMUNICAÇÃO ENTRE TIMES</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-slate-400">BASTIDOR DE ALINHAMENTO OFICIAL</span>
+            </div>
+
+            <div class="mt-1 z-10">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="font-display text-[56px] leading-[0.9] font-bold text-[#F4F0E9]">
+                  O VIÉS DA <span class="text-[#00DCEB]">‘TOCA DO COELHO’</span>
+                </h2>
+                <span class="font-hand text-2xl text-[#76E342] rotate-2">o jeito de dizer muda a escuta ✦</span>
+              </div>
+
+              <div class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
+                <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded bg-[#00DCEB]/15 text-[#00DCEB] shrink-0">CONTEXTO REAL</span>
+                <p class="text-[12.5px] text-slate-200 leading-snug">
+                  Esse slide abriria uma <strong>comunicação oficial de alinhamento de um time para outro</strong>. Antes do envio, identifiquei que o tom original criaria atrito logo na abertura.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-11 gap-4 items-center my-auto z-10">
+              <div class="col-span-5 rounded-2xl bg-[#18223E]/90 border border-[#D87919]/45 p-6 flex flex-col justify-between h-[310px]">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D87919]/15 border border-[#D87919]/40 font-mono-tech text-[11px] font-bold text-[#D87919] mb-4">
+                    <span>✕</span> VERSÃO INICIAL · TOM DE COBRANÇA
+                  </div>
+                  <blockquote class="font-display text-[28px] leading-[1.08] text-[#F4F0E9] mb-3">
+                    “...MAS NÃO PARA ENTRAR NA TOCA DO COELHO OU DISCUTIR DETALHES ROTINEIROS”
+                  </blockquote>
+                </div>
+                <div class="pt-3 border-t border-white/10">
+                  <p class="text-[13px] leading-relaxed text-slate-300">
+                    Acompanhado de um ícone vermelho de <strong>“✕”</strong>, soava como julgamento antecipado e colocava a outra área na defensiva antes da conversa começar.
+                  </p>
+                  <span class="font-hand text-lg text-[#D87919] block mt-1.5">→ ativa alerta e bloqueia colaboração</span>
+                </div>
+              </div>
+
+              <div class="col-span-1 flex flex-col items-center justify-center">
+                <svg viewBox="0 0 60 220" class="w-full h-44 overflow-visible">
+                  <line x1="30" y1="10" x2="30" y2="210" stroke="#00DCEB" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.4"/>
+                  <path d="M 6 110 C 25 110, 35 110, 54 110" fill="none" stroke="#76E342" stroke-width="2"/>
+                  <circle cx="30" cy="110" r="14" fill="#10172B" stroke="#00DCEB" stroke-width="1.5"/>
+                  <text x="30" y="114" text-anchor="middle" fill="#76E342" font-family="JetBrains Mono" font-size="11" font-weight="bold">→</text>
+                </svg>
+              </div>
+
+              <div class="col-span-5 rounded-2xl bg-[#18223E] border-2 border-[#00DCEB] p-6 flex flex-col justify-between h-[310px] shadow-[0_0_40px_rgba(0,220,235,0.12)]">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#76E342]/15 border border-[#76E342]/40 font-mono-tech text-[11px] font-bold text-[#76E342] mb-4">
+                    <span>◎</span> AJUSTE FEITO · COMPROMISSO DE FOCO
+                  </div>
+                  <blockquote class="font-display text-[28px] leading-[1.08] text-[#00DCEB] mb-3">
+                    “MANTER O NÍVEL DE DETALHE ADEQUADO, PRIORIZANDO TEMAS PARA DECISÃO”
+                  </blockquote>
+                </div>
+                <div class="pt-3 border-t border-white/10">
+                  <p class="text-[13px] leading-relaxed text-[#F4F0E9]">
+                    Troquei o <strong>“✕”</strong> por um <strong>alvo compartilhado</strong> e substituí o jargão por critério objetivo, destravando uma reunião fluida, sem atrito e focada em decisão.
+                  </p>
+                  <span class="font-hand text-lg text-[#76E342] block mt-1.5">→ gera segurança psicológica e acordo real</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.1em] text-slate-400 z-10">
+              <span class="text-[#F4F0E9]/80">* Material adaptado para preservar informações confidenciais.</span>
+              <span class="text-[#F4F0E9]">07 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "08",
+        isProto: false,
+        theme: "light",
+        shortTitle: "Case 02 · Matriz de Riscos",
+        notePalette: "Off-White editorial (#F4F0E9) com matriz 2x2 vetorial de alta precisão: Alta Prioridade em Laranja Queimado (#D87919), Planejar com Cuidado em Azul Cobalto (#254BCB).",
+        noteRationale: "Destaca a inteligência coletiva da matriz construída em conjunto com o time de trainees para orientar a entrada em municípios sem histórico consolidado.",
+        noteFixes: "Case 02 · Matriz de Riscos colaborativa.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-3">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">CASE 02 // MATRIZ DE RISCOS & CONSTRUÇÃO COLETIVA</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-[#10172B]/60">TRABALHO EM TIME · OPERAÇÕES PI → PA</span>
+            </div>
+
+            <div class="mt-1">
+              <h2 class="font-display text-[52px] leading-[0.92] font-bold text-[#10172B]">
+                ONDE ENTRAR PRIMEIRO QUANDO TUDO É URGENTE?
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-12 gap-7 my-auto items-center">
+              <div class="col-span-7 bg-white/80 rounded-2xl border border-[#D2C9B8] p-5">
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col justify-between items-center py-2 w-7 shrink-0">
+                    <span class="font-mono-tech text-[10px] font-bold text-[#10172B]">ALTA</span>
+                    <span class="font-display text-base tracking-widest text-[#10172B] -rotate-90 whitespace-nowrap">CRITICIDADE</span>
+                    <span class="font-mono-tech text-[10px] text-[#10172B]/60">BAIXA</span>
+                  </div>
+
+                  <div class="flex-1 flex flex-col">
+                    <div class="border-l-2 border-b-2 border-[#10172B] pl-3 pb-3 grid grid-cols-2 gap-3">
+                      <div class="h-36 rounded-xl bg-[#D87919] text-[#F4F0E9] p-4 flex flex-col justify-between shadow-sm">
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono-tech text-[9.5px] tracking-wider bg-black/20 px-2 py-0.5 rounded">Q1 · ENTRADA IMEDIATA</span>
+                          <span>✦</span>
+                        </div>
+                        <div class="font-display text-[28px] leading-none font-bold">
+                          ALTA<br/>PRIORIDADE
+                        </div>
+                      </div>
+
+                      <div class="h-36 rounded-xl bg-[#254BCB] text-[#F4F0E9] p-4 flex flex-col justify-between shadow-sm">
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono-tech text-[9.5px] tracking-wider bg-white/15 px-2 py-0.5 rounded">Q2 · ESTRUTURAÇÃO</span>
+                        </div>
+                        <div class="font-display text-[28px] leading-none font-bold">
+                          PLANEJAR<br/>COM CUIDADO
+                        </div>
+                      </div>
+
+                      <div class="h-36 rounded-xl bg-[#E9E2D5] text-[#10172B] p-4 flex flex-col justify-between border border-[#D2C9B8]">
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono-tech text-[9.5px] tracking-wider text-[#254BCB] font-bold">Q3 · TRAÇÃO</span>
+                        </div>
+                        <div class="font-display text-[28px] leading-none font-bold">
+                          GANHOS<br/>RÁPIDOS
+                        </div>
+                      </div>
+
+                      <div class="h-36 rounded-xl bg-[#DCD4C6] text-[#10172B] p-4 flex flex-col justify-between border border-[#D2C9B8]">
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono-tech text-[9.5px] tracking-wider text-[#10172B]/70 font-bold">Q4 · FILTRO</span>
+                        </div>
+                        <div class="font-display text-[28px] leading-none font-bold">
+                          AVALIAR<br/>VIABILIDADE
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 pl-3">
+                      <span class="font-mono-tech text-[10px] text-[#10172B]/60">BAIXA</span>
+                      <span class="font-display text-base tracking-widest text-[#10172B]">COMPLEXIDADE TÉCNICA</span>
+                      <span class="font-mono-tech text-[10px] font-bold text-[#10172B]">ALTA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-5 space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-white/85 border border-[#D2C9B8]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#254BCB] block mb-0.5">DESAFIO</span>
+                  <p class="text-[12.5px] leading-snug text-[#10172B]">
+                    Municípios no Piauí tinham problemas críticos distintos e nenhum histórico consolidado para orientar a ordem de entrada.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white/85 border border-[#D2C9B8]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#D87919] block mb-0.5">INSIGHT</span>
+                  <p class="text-[12.5px] leading-snug text-[#10172B]">
+                    Tratar todos os locais da mesma forma ampliaria custos e desgaste operacional; era preciso construir um critério compartilhado.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white/85 border border-[#D2C9B8]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#10172B] block mb-0.5">ESTRATÉGIA · TRABALHO EM TIME</span>
+                  <p class="text-[12.5px] leading-snug text-[#10172B]">
+                    Em conjunto com o time de trainees, construímos uma matriz que cruza criticidade, urgência, impacto na população e complexidade técnica.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#10172B] text-[#F4F0E9] border-l-4 border-[#76E342]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#76E342] block mb-0.5">DESDOBRAMENTO</span>
+                  <p class="text-[12.5px] leading-snug text-[#F4F0E9]/95">
+                    O modelo construído pelo grupo serviu de referência para orientar a entrada da operação no Pará.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60">
+              <span>CASE 02 // CRITÉRIOS DE PRIORIZAÇÃO CONSTRUÍDOS EM EQUIPE</span>
+              <span class="font-bold text-[#10172B]">08 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "09",
+        isProto: false,
+        theme: "light",
+        shortTitle: "Case 03 · One Pages Executivos",
+        notePalette: "Off-White editorial (#F4F0E9) com diagrama arquitetônico vertical em Azul Cobalto (#254BCB), Azul-Marinho (#10172B) e Laranja Queimado (#D87919).",
+        noteRationale: "Traduz projetos complexos de nuvem, infraestrutura e separação de ambientes em uma estrutura executiva de 1 página sem tecniquês.",
+        noteFixes: "Case 03 · One Pages Executivos.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-3">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">CASE 03 // ONE PAGES EXECUTIVOS · TRADUÇÃO TÉCNICO-NEGÓCIO</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-[#10172B]/60">NUVEM, INFRAESTRUTURA & REDE</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-center">
+              <div class="col-span-6 flex flex-col justify-between space-y-4">
+                <h2 class="font-display text-[58px] leading-[0.88] font-bold text-[#10172B]">
+                  INFRAESTRUTURA COMPLEXA EM UMA PÁGINA
+                </h2>
+
+                <div class="p-4 rounded-2xl bg-white/85 border border-[#D2C9B8]">
+                  <span class="font-mono-tech text-[10.5px] font-bold text-[#254BCB] block mb-1">01 // DESAFIO</span>
+                  <p class="text-[13.5px] leading-relaxed text-[#10172B]">
+                    Entregas densas, como separar ambientes globais de TI ou levar processamento em nuvem para perto da operação, chegavam à liderança cheias de siglas técnicas.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#E9E2D5] border-l-4 border-[#D87919]">
+                  <span class="font-mono-tech text-[10.5px] font-bold text-[#D87919] block mb-1">02 // INSIGHT</span>
+                  <p class="text-[13.5px] leading-relaxed text-[#10172B] font-medium">
+                    Executivos não precisam de um manual de arquitetura; precisam enxergar o benefício para o negócio, em quais etapas acontece e como chega à operação.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/85 border border-[#D2C9B8]">
+                  <span class="font-mono-tech text-[10.5px] font-bold text-[#10172B] block mb-1">03 // ESTRATÉGIA & RESULTADO</span>
+                  <p class="text-[13.5px] leading-relaxed text-[#10172B]">
+                    Criei One Pages executivos que traduzem frentes técnicas em ondas de entrega, benefícios operacionais (estabilidade, autonomia e menor latência) e marcos claros.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-span-6 bg-white/75 rounded-2xl border border-[#D2C9B8] p-6 flex flex-col items-center">
+                <div class="w-full flex items-center justify-between mb-3">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#254BCB]">ESTRUTURA DO ONE PAGE EXECUTIVO</span>
+                  <span class="font-mono-tech text-[10px] text-[#10172B]/60">SEM TECNIQUÊS</span>
+                </div>
+
+                <div class="w-full py-3.5 px-5 rounded-xl bg-[#254BCB] text-[#F4F0E9] text-center shadow-sm">
+                  <span class="font-mono-tech text-[9px] tracking-widest text-[#00DCEB] block">BLOCO 01 · CONTEXTO DE NEGÓCIO</span>
+                  <div class="font-display text-xl tracking-wide font-bold">O QUE MUDA & POR QUE IMPORTA</div>
+                </div>
+
+                <div class="h-3.5 w-0.5 bg-[#10172B]"></div>
+
+                <div class="w-full grid grid-cols-3 gap-2.5">
+                  <div class="py-3 px-2 rounded-xl bg-[#E9E2D5] border border-[#D2C9B8] text-center">
+                    <div class="font-display text-sm font-bold text-[#10172B]">ONDAS DE ENTREGA</div>
+                    <span class="text-[10px] text-[#10172B]/70 block mt-0.5">Fases claras</span>
+                  </div>
+                  <div class="py-3 px-2 rounded-xl bg-[#E9E2D5] border border-[#D2C9B8] text-center">
+                    <div class="font-display text-sm font-bold text-[#10172B]">GANHO OPERACIONAL</div>
+                    <span class="text-[10px] text-[#10172B]/70 block mt-0.5">Agilidade & estabilidade</span>
+                  </div>
+                  <div class="py-3 px-2 rounded-xl bg-[#E9E2D5] border border-[#D2C9B8] text-center">
+                    <div class="font-display text-sm font-bold text-[#10172B]">SEGURANÇA</div>
+                    <span class="text-[10px] text-[#10172B]/70 block mt-0.5">Continuidade garantida</span>
+                  </div>
+                </div>
+
+                <div class="h-3.5 w-0.5 bg-[#10172B]"></div>
+
+                <div class="w-full py-3 px-5 rounded-xl bg-[#10172B] text-[#F4F0E9] text-center">
+                  <div class="font-display text-lg tracking-wide font-bold">LINHA DO TEMPO DE PONTA A PONTA</div>
+                  <span class="text-[10.5px] text-slate-300">Requisitos → Implantação → Validação → Passagem para Operação</span>
+                </div>
+
+                <div class="h-3.5 w-0.5 bg-[#10172B]"></div>
+
+                <div class="w-full py-3 px-5 rounded-xl bg-[#D87919] text-[#F4F0E9] text-center shadow-sm">
+                  <div class="font-display text-lg tracking-wide font-bold">PRÓXIMOS PASSOS & GOVERNANÇA</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60">
+              <span>CASE 03 // SÍNTESE EXECUTIVA EM TECNOLOGIA</span>
+              <span class="font-bold text-[#10172B]">09 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "10",
+        isProto: false,
+        theme: "dark",
+        shortTitle: "Case 04 · Painel de Billing",
+        notePalette: "Fundo Azul-Marinho Profundo (#10172B) com mockup neutro na própria paleta editorial do portfólio (Azul Cobalto #254BCB, Ciano Elétrico #00DCEB e Laranja Queimado #D87919), sem identidade visual de empresa ou cliente.",
+        noteRationale: "Separa explicitamente o Painel de Billing (acompanhamento operacional mensal, faturamento por área, terceirizados, horas extras, despesas e NPS) do PBI Orçamentário, com áreas genéricas e valores ilustrativos reduzidos.",
+        noteFixes: "Cifrões restaurados nos valores ilustrativos do mockup, sem travessões longos e com aviso de confidencialidade.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] p-10 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#00DCEB] font-bold">CASE 04 // POWER BI DE BILLING · OPERAÇÃO & RELACIONAMENTO</span>
+              <span class="font-mono-tech text-[10px] tracking-[0.14em] text-slate-400">FATURAMENTO, TERCEIROS, RANKING & NPS</span>
+            </div>
+
+            <div class="flex items-end justify-between mt-1 z-10">
+              <div>
+                <h2 class="font-display text-[50px] leading-[0.9] font-bold text-[#F4F0E9]">
+                  PAINEL DE <span class="text-[#00DCEB]">BILLING</span> & CONTROLE OPERACIONAL
+                </h2>
+              </div>
+              <span class="font-mono-tech text-[10px] px-3 py-1 rounded-full bg-[#00DCEB]/15 text-[#00DCEB] border border-[#00DCEB]/35 font-bold shrink-0">
+                ACOMPANHAMENTO MENSAL
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-5 my-auto items-stretch z-10">
+              <div class="col-span-5 flex flex-col justify-between space-y-2.5">
+                <div class="p-3.5 rounded-2xl bg-[#18223E]/95 border border-white/10">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#00DCEB] block mb-1">01 // ESCOPO & DESAFIO</span>
+                  <p class="text-[12px] leading-relaxed text-[#F4F0E9]/90">
+                    Acompanhar faturamento mensal, alocação de terceirizados, horas extras e despesas de viagem sem se perder em listas extensas de recursos individuais.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-[#18223E]/95 border-l-4 border-[#D87919]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#D87919] block mb-1">02 // EVOLUÇÃO DO PAINEL (ANTES → DEPOIS)</span>
+                  <p class="text-[12px] leading-relaxed text-[#F4F0E9]/90">
+                    Saímos de abas técnicas isoladas (<em>Billing vs Quadro</em> e listas de ativos/inativos) para um <strong>cockpit gerencial com seletor por responsável</strong>, filtros por mês/área e visão consolidada.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-[#18223E]/95 border border-[#76E342]/35">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#76E342] block mb-1">03 // INDICADORES & ESCUTA ATIVA (NPS)</span>
+                  <p class="text-[12px] leading-relaxed text-[#F4F0E9]/90">
+                    Integra <strong>ranking de custos por frente</strong>, consumo de centro de custo e acompanhamento de <strong>NPS</strong>, apoiado por peças visuais que engajam na pesquisa.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-span-7 flex flex-col justify-between gap-2.5">
+                <div class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2.5">
+                  <span class="font-mono-tech text-[9.5px] font-bold px-2 py-0.5 rounded bg-[#D87919]/20 text-[#D87919] shrink-0">ANTES</span>
+                  <span class="text-[11px] text-slate-300 leading-snug">Leitura fragmentada por recurso individual, sem filtro por gestor ou ranking de áreas.</span>
+                </div>
+
+                <div class="flex-1 rounded-2xl p-4 bg-[#18223E] border border-[#00DCEB]/35 relative overflow-hidden flex flex-col justify-between">
+                  <div class="grid grid-cols-12 gap-2 items-center">
+                    <div class="col-span-3 p-2 rounded-lg bg-[#10172B] border border-[#00DCEB]/40">
+                      <span class="text-[9px] text-[#00DCEB] block">Billing Total</span>
+                      <span class="font-display text-base font-bold text-white">R$ 120,0 Mil</span>
+                    </div>
+                    <div class="col-span-3 p-2 rounded-lg bg-[#10172B] border border-[#254BCB]/60">
+                      <span class="text-[9px] text-slate-300 block">Saldo Consumido</span>
+                      <span class="font-display text-base font-bold text-[#76E342]">R$ 18,5 Mil</span>
+                    </div>
+                    <div class="col-span-3 p-2 rounded-lg bg-[#10172B] border border-white/15">
+                      <span class="text-[9px] text-slate-300 block">Terceiros / Viagem</span>
+                      <span class="font-display text-base font-bold text-[#D87919]">Ops · Esp.</span>
+                    </div>
+                    <div class="col-span-3 p-2 rounded-lg bg-[#10172B] border border-white/20 text-right">
+                      <span class="font-mono-tech text-[8px] text-[#00DCEB] block">SELETOR ATIVO</span>
+                      <span class="text-[9.5px] font-semibold text-white">Gestor · Mês · Área</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-3 my-2 items-stretch flex-1">
+                    <div class="col-span-7 p-2.5 rounded-xl bg-[#10172B] border border-white/10 flex flex-col justify-between">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-white">Rank de Frentes por Billing</span>
+                        <span class="font-mono-tech text-[8.5px] text-[#00DCEB]">TOP ÁREAS</span>
+                      </div>
+                      <div class="space-y-1.5 text-[9.5px]">
+                        ${[
+                          { area: "FRENTE OPERAÇÕES A", val: "R$ 32,0 Mil", w: "92%" },
+                          { area: "FRENTE PLATAFORMAS B", val: "R$ 27,5 Mil", w: "79%" },
+                          { area: "FRENTE SISTEMAS C", val: "R$ 24,0 Mil", w: "69%" },
+                          { area: "FRENTE SUPORTE D", val: "R$ 21,5 Mil", w: "62%" },
+                          { area: "FRENTE PROJETOS E", val: "R$ 15,0 Mil", w: "43%" }
+                        ].map(r => `
+                          <div>
+                            <div class="flex justify-between text-[8.5px] text-slate-200 mb-0.5">
+                              <span>${r.area}</span>
+                              <span class="font-mono-tech text-[#00DCEB]">${r.val}</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                              <div class="h-full rounded-full bg-[#254BCB]" style="width:${r.w}"></div>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <div class="col-span-5 flex flex-col justify-between gap-2">
+                      <div class="p-2.5 rounded-xl bg-[#10172B] border border-white/10 flex-1 flex flex-col justify-between">
+                        <span class="text-[9.5px] font-bold text-white">Distribuição por Escopo</span>
+                        <div class="flex items-center gap-2.5 my-auto">
+                          <svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0">
+                            <circle cx="22" cy="22" r="15" fill="none" stroke="#254BCB" stroke-width="6"/>
+                            <circle cx="22" cy="22" r="15" fill="none" stroke="#00DCEB" stroke-width="6" stroke-dasharray="51 95" stroke-dashoffset="-10"/>
+                          </svg>
+                          <div class="text-[9px] space-y-0.5 text-slate-200">
+                            <div><span class="text-[#00DCEB]">●</span> Operação (54%)</div>
+                            <div><span class="text-[#254BCB]">●</span> Especializ. (46%)</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="p-2.5 rounded-xl bg-[#10172B] border border-[#D87919]/40 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                          <span class="text-[9.5px] font-bold text-[#D87919]">NPS & Qualidade</span>
+                          <span class="font-mono-tech text-[8.5px] text-[#76E342]">ESCUTA ATIVA</span>
+                        </div>
+                        <p class="text-[9px] text-slate-300 mt-1 leading-tight">
+                          Termômetro de satisfação integrado à comunicação de parceria com áreas atendidas.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-[9px] font-mono-tech text-slate-300 pt-1.5 border-t border-white/10">
+                    <span>✓ Evolução mensal · Hora extra · Despesas de viagem</span>
+                    <span class="text-[#00DCEB]">DEPOIS · VISÃO GERENCIAL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.08em] text-slate-400 z-10">
+              <span class="text-[#F4F0E9]/85">* Dados, valores e nomenclaturas fictícios/ocultados para preservar confidencialidade.</span>
+              <span class="text-[#F4F0E9]">10 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "11",
+        isProto: false,
+        theme: "light",
+        shortTitle: "Case 05 · PBI Orçamentário",
+        notePalette: "Off-White editorial (#F4F0E9) com comparativo visual limpo na paleta própria do portfólio (Azul Cobalto #254BCB, Azul-Marinho #10172B e Laranja Queimado #D87919), sem cores de cliente.",
+        noteRationale: "Dedicado ao resgate e otimização do Power BI Orçamentário & Portfólio: mantém o enquadramento limpo do bloco 'Antes', áreas genéricas e valores fictícios com cifrão.",
+        noteFixes: "Restaurados cifrões (R$) nos KPIs e categorias do mockup, sem travessões longos.",
+        render: () => `
+          <div class="w-full h-full paper-texture text-[#10172B] p-10 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-2.5">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#254BCB] font-bold">CASE 05 // POWER BI ORÇAMENTÁRIO & PORTFÓLIO DE INVESTIMENTOS</span>
+              <span class="font-mono-tech text-[10px] tracking-[0.14em] text-[#10172B]/60">PLANEJAMENTO PLURIANUAL · CICLO 2027–2032</span>
+            </div>
+
+            <div class="flex items-end justify-between mt-1">
+              <h2 class="font-display text-[50px] leading-[0.9] font-bold text-[#10172B]">
+                RESGATE EXECUTIVO DO <span class="text-[#254BCB]">BI ORÇAMENTÁRIO</span>
+              </h2>
+              <span class="font-hand text-2xl text-[#D87919] -rotate-1 shrink-0">do caos visual à decisão plurianual ✦</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-5 my-auto items-stretch">
+              <div class="col-span-5 flex flex-col justify-between space-y-2.5">
+                <div class="p-3.5 rounded-2xl bg-white/85 border border-[#D2C9B8]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#D87919] block mb-1">01 // O QUE ESTAVA RUIM (ANTES)</span>
+                  <p class="text-[12px] leading-relaxed text-[#10172B]">
+                    O painel legado misturava dezenas de gerências e unidades em gráficos de rosca ilegíveis, com rótulos sobrepostos e sem separação clara entre CAPEX, OPEX, projetos e demandas.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-[#E9E2D5] border-l-4 border-[#254BCB]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#254BCB] block mb-1">02 // OTIMIZAÇÃO & ARQUITETURA</span>
+                  <p class="text-[12px] leading-relaxed text-[#10172B] font-medium">
+                    Reestruturei a base e dividi a navegação em duas visões executivas limpas: <strong>Orçamento (CAPEX & OPEX)</strong> e <strong>Portfólio de Investimentos</strong>, com filtros por Ano, Regional e Unidade.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-[#10172B] text-[#F4F0E9] border-l-4 border-[#76E342]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#76E342] block mb-1">03 // CLAREZA PARA A LIDERANÇA</span>
+                  <p class="text-[12px] leading-relaxed text-[#F4F0E9]/95">
+                    Leitura imediata do ciclo plurianual: distinção objetiva entre <strong>CAPEX e OPEX</strong>, separação entre <strong>Rotina vs. Não Rotina</strong> e visão consolidada por frente de investimento.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-span-7 flex flex-col justify-between gap-2.5">
+                <div class="p-3 rounded-xl bg-[#E9E2D5]/95 border border-dashed border-[#D87919] flex items-center gap-3.5">
+                  <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0">
+                    <circle cx="28" cy="28" r="18" fill="none" stroke="#10172B" stroke-width="7" stroke-dasharray="32 82"/>
+                    <circle cx="28" cy="28" r="18" fill="none" stroke="#254BCB" stroke-width="7" stroke-dasharray="18 96" stroke-dashoffset="-32"/>
+                    <circle cx="28" cy="28" r="18" fill="none" stroke="#D87919" stroke-width="7" stroke-dasharray="14 100" stroke-dashoffset="-50"/>
+                    <circle cx="28" cy="28" r="18" fill="none" stroke="#64748B" stroke-width="7" stroke-dasharray="10 104" stroke-dashoffset="-64"/>
+                    <circle cx="28" cy="28" r="18" fill="none" stroke="#94A3B8" stroke-width="7" stroke-dasharray="8 106" stroke-dashoffset="-74"/>
+                  </svg>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono-tech text-[9.5px] font-bold px-2 py-0.5 rounded bg-[#D87919] text-white shrink-0">ANTES · POLUIÇÃO VISUAL</span>
+                      <span class="text-[10.5px] font-bold text-[#10172B]">Roscas com +15 fatias e rótulos colados</span>
+                    </div>
+                    <p class="text-[11px] text-[#10172B]/80 mt-1 leading-snug">
+                      Baixa legibilidade, mistura de gerências com localidades e dificuldade para comparar Rotina vs. Não Rotina ao longo dos anos.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex-1 rounded-2xl bg-white border border-[#D2C9B8] shadow-sm p-3.5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between border-b border-slate-200 pb-2 gap-2">
+                    <div class="min-w-0">
+                      <span class="font-bold text-xs text-[#10172B] block truncate">Visão Executiva | Orçamento & Portfólio</span>
+                      <span class="font-mono-tech text-[9px] text-slate-500 block">CAPEX & OPEX · Ciclo 2027 – 2032</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 font-mono-tech text-[8.5px] shrink-0">
+                      <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700">Ano ▾</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700">Regional ▾</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700">Unidade ▾</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-4 gap-2 my-2">
+                    <div class="p-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                      <span class="text-[9px] font-bold text-slate-500 block">CAPEX</span>
+                      <span class="font-display text-base font-bold text-[#254BCB]">R$ 15,00 Mi</span>
+                    </div>
+                    <div class="p-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                      <span class="text-[9px] font-bold text-slate-500 block">OPEX</span>
+                      <span class="font-display text-base font-bold text-[#10172B]">R$ 3,20 Mi</span>
+                    </div>
+                    <div class="p-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                      <span class="text-[9px] font-bold text-slate-500 block">Projetos · Demandas</span>
+                      <span class="font-display text-base font-bold text-[#10172B]">24 <span class="text-xs text-slate-400">|</span> <span class="text-[#254BCB]">18</span></span>
+                    </div>
+                    <div class="p-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                      <span class="text-[9px] font-bold text-slate-500 block">Não Rotina</span>
+                      <span class="font-display text-base font-bold text-[#D87919]">R$ 9,50 Mi</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-2.5 flex-1 items-stretch">
+                    <div class="col-span-6 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
+                      <div class="flex items-center justify-between text-[9px]">
+                        <span class="font-bold text-[#10172B]">CAPEX Plurianual</span>
+                        <span class="text-slate-500"><span class="text-[#254BCB]">●</span> Não Rotina <span class="text-[#D87919]">●</span> Rotina</span>
+                      </div>
+                      <div class="flex items-end justify-between h-14 px-2 pt-1.5 gap-2">
+                        ${[
+                          { yr: "2027", h1: "55%", h2: "35%" },
+                          { yr: "2028", h1: "15%", h2: "65%" },
+                          { yr: "2029", h1: "10%", h2: "35%" },
+                          { yr: "2030", h1: "5%", h2: "20%" },
+                          { yr: "2031", h1: "5%", h2: "15%" }
+                        ].map(b => `
+                          <div class="flex-1 flex flex-col items-center h-full justify-end">
+                            <div class="w-full flex items-end gap-0.5 h-10">
+                              <div class="flex-1 bg-[#254BCB] rounded-t-xs" style="height:${b.h1}"></div>
+                              <div class="flex-1 bg-[#D87919] rounded-t-xs" style="height:${b.h2}"></div>
+                            </div>
+                            <span class="font-mono-tech text-[7.5px] text-slate-500 mt-1">${b.yr}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <div class="col-span-6 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
+                      <span class="font-bold text-[9px] text-[#10172B]">Portfólio · Frente & Categoria</span>
+                      <div class="space-y-1 text-[8.5px] my-auto">
+                        <div class="flex justify-between"><span>Infraestrutura Base</span><span class="font-bold text-[#254BCB]">R$ 6,40 Mi</span></div>
+                        <div class="flex justify-between"><span>Sustentação & Ciclo</span><span class="font-bold text-[#10172B]">R$ 4,20 Mi</span></div>
+                        <div class="flex justify-between"><span>Adequação Regulatória</span><span class="font-bold text-[#D87919]">R$ 2,90 Mi</span></div>
+                        <div class="flex justify-between"><span>Evolução Operacional</span><span class="font-bold text-[#254BCB]">R$ 1,50 Mi</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-[#D2C9B8] font-mono-tech text-[10px] tracking-[0.08em] text-[#10172B]/75">
+              <span>* Dados, valores e nomenclaturas fictícios/ocultados para preservar confidencialidade.</span>
+              <span class="font-bold text-[#10172B]">11 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "12",
+        isProto: false,
+        theme: "dark",
+        shortTitle: "Case 06 · Raio-X da Burocracia",
+        notePalette: "Fundo escuro (#10172B) com destaque numérico em Laranja Queimado (#D87919) para o salto de etapas/prazo e Ciano Elétrico (#00DCEB) / Verde-Limão (#76E342) para os pontos de solução levados à liderança.",
+        noteRationale: "Diagnóstico de impacto da mudança de processo de revisão técnica: traduz um mapeamento operacional complexo em evidências claras para cortar retrabalho.",
+        noteFixes: "Case 06 · Diagnóstico de fluxo e burocracia.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#00DCEB] font-bold">CASE 06 // MELHORIA DE PROCESSOS · DIAGNÓSTICO DE FLUXO</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-slate-400">EVIDÊNCIA PARA CORTAR BUROCRACIA</span>
+            </div>
+
+            <div class="flex items-end justify-between mt-1 z-10">
+              <h2 class="font-display text-[56px] leading-[0.9] font-bold text-[#F4F0E9]">
+                QUANDO O PROCESSO CRESCE <span class="text-[#D87919]">SEM CRITÉRIO</span>
+              </h2>
+              <span class="font-hand text-2xl text-[#76E342] rotate-1">medir antes de burocratizar ✦</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 my-2 z-10">
+              <div class="p-4 rounded-2xl bg-[#18223E] border border-white/15 flex items-center justify-between">
+                <div>
+                  <span class="font-mono-tech text-[10px] text-[#00DCEB] block">COMPLEXIDADE DO FLUXO</span>
+                  <div class="font-display text-4xl font-bold text-[#F4F0E9] mt-0.5">5 → ~20 <span class="text-xl text-slate-300">ETAPAS</span></div>
+                  <span class="text-[11px] text-slate-400">3 novas fases adicionadas ao rito</span>
+                </div>
+                <span class="font-mono-tech text-xs px-2 py-1 rounded bg-[#D87919]/20 text-[#D87919] font-bold">4× MAIOR</span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#18223E] border border-[#D87919]/50 flex items-center justify-between">
+                <div>
+                  <span class="font-mono-tech text-[10px] text-[#D87919] block">TEMPO MÉDIO (CENÁRIO OTIMISTA)</span>
+                  <div class="font-display text-4xl font-bold text-[#D87919] mt-0.5">+21 DIAS</div>
+                  <span class="text-[11px] text-slate-400">Saltou de 159 para 180 dias</span>
+                </div>
+                <span class="font-mono-tech text-xs px-2 py-1 rounded bg-[#D87919]/20 text-[#D87919] font-bold">ATRASO</span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#18223E] border border-white/15 flex items-center justify-between">
+                <div>
+                  <span class="font-mono-tech text-[10px] text-[#76E342] block">CONTROLES REPETIDOS</span>
+                  <div class="font-display text-4xl font-bold text-[#F4F0E9] mt-0.5">3× MAIS</div>
+                  <span class="text-[11px] text-slate-400">Chamados e e-mails por fase</span>
+                </div>
+                <span class="font-mono-tech text-xs px-2 py-1 rounded bg-[#76E342]/15 text-[#76E342] font-bold">RETRABALHO</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 items-stretch z-10">
+              <div class="col-span-6 flex flex-col justify-between space-y-3">
+                <div class="p-4 rounded-2xl bg-[#18223E]/90 border border-white/10">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#00DCEB] block mb-1">01 // DESAFIO & INSIGHT</span>
+                  <p class="text-[13px] leading-relaxed text-[#F4F0E9]/90">
+                    Uma mudança no processo de revisão técnica adicionou múltiplas aprovações sem medir o impacto no prazo. Controles criados para dar segurança acabaram gerando fila e perda de autonomia.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#18223E]/90 border-l-4 border-[#76E342]">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#76E342] block mb-1">02 // ESTRATÉGIA & RESULTADO</span>
+                  <p class="text-[13px] leading-relaxed text-[#F4F0E9]/90">
+                    Comparei o fluxo enxuto anterior com o atual, mapeei responsabilidades entre áreas e levei um diagnóstico visual para a liderança redesenhar gargalos com base em dados.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-span-6 rounded-2xl bg-[#18223E] border border-[#00DCEB]/35 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-2">
+                  <span class="font-mono-tech text-[10px] font-bold text-[#00DCEB]">4 GARGALOS LEVADOS PARA DECISÃO</span>
+                  <span class="font-mono-tech text-[9.5px] text-slate-400">MAPA DE PAPÉIS & RITOS</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 flex-1">
+                  <div class="p-2.5 rounded-xl bg-[#10172B] border border-white/10">
+                    <div class="font-bold text-xs text-[#00DCEB] mb-0.5">1. Entrada tardia</div>
+                    <p class="text-[11px] text-slate-300 leading-snug">Áreas entrando como ouvintes para aprovar só no final.</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#10172B] border border-white/10">
+                    <div class="font-bold text-xs text-[#D87919] mb-0.5">2. Prazos soltos</div>
+                    <p class="text-[11px] text-slate-300 leading-snug">Falta de acordo claro de resposta e engajamento nos ritos.</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#10172B] border border-white/10">
+                    <div class="font-bold text-xs text-[#76E342] mb-0.5">3. E-mails duplicados</div>
+                    <p class="text-[11px] text-slate-300 leading-snug">Formalização repetida que um registro central resolveria.</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#10172B] border border-white/10">
+                    <div class="font-bold text-xs text-[#F4F0E9] mb-0.5">4. Revisão em triplo</div>
+                    <p class="text-[11px] text-slate-300 leading-snug">Mesmos documentos sendo revalidados em três fases.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.1em] text-slate-400 z-10">
+              <span class="text-[#F4F0E9]/80">* Fluxo e papéis anonimizados para preservar informações confidenciais.</span>
+              <span class="text-[#F4F0E9]">12 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "13",
+        isProto: true,
+        protoLabel: "PROTÓTIPO 4/4",
+        theme: "dark",
+        shortTitle: "Autoral · Neurociência & Assédio",
+        notePalette: "Fundo Azul-Marinho Profundo (#10172B) contrastado com folha de caderno de investigação em Off-White (#F4F0E9) fixada com fita Ciano (#00DCEB), conectando a frente autoral de TEA ao Workshop de Tipos de Assédio na Ternium.",
+        noteRationale: "Unifica em uma única entrega a assinatura humana e comportamental da Thay: tanto o projeto autoral sobre Neurociência & Transtorno do Espectro Autista quanto a condução do Workshop sobre Tipos de Assédio em ambiente industrial (Ternium).",
+        noteFixes: "Bloco autoral e comportamental unificado.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] p-11 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#00DCEB] font-bold">OBS.13 // PROJETO AUTORAL & TEMAS SENSÍVEIS</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-slate-400">NEUROCIÊNCIA, COMPORTAMENTO & CULTURA</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-center z-10">
+              <div class="col-span-6 flex flex-col justify-between space-y-3.5">
+                <div>
+                  <span class="font-hand text-2xl text-[#76E342] block mb-1">ciência acessível, inclusão & segurança psicológica ✦</span>
+                  <h2 class="font-display text-[56px] leading-[0.88] font-bold text-[#F4F0E9]">
+                    COMPORTAMENTO TRADUZIDO PARA <span class="text-[#00DCEB]">GENTE REAL</span>
+                  </h2>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#18223E]/95 border border-[#00DCEB]/35">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono-tech text-[10.5px] font-bold tracking-wider text-[#00DCEB]">01 // PROJETO AUTORAL · NEUROCIÊNCIA & TEA</span>
+                    <span class="text-[#00DCEB] text-xs">✦</span>
+                  </div>
+                  <p class="text-[13px] leading-relaxed text-[#F4F0E9]/95">
+                    Criei uma experiência de aprendizagem sobre o <strong>Transtorno do Espectro Autista</strong>, traduzindo conceitos de Neurociência e Comportamento em uma narrativa visual didática e inclusiva.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#18223E]/95 border-l-4 border-[#D87919]">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-mono-tech text-[10.5px] font-bold tracking-wider text-[#D87919]">02 // PRÁTICA EM RH · WORKSHOP TIPOS DE ASSÉDIO (TERNIUM)</span>
+                    <span class="font-hand text-base text-[#76E342]">tema crítico & acolhedor</span>
+                  </div>
+                  <p class="text-[13px] leading-relaxed text-[#F4F0E9]/95">
+                    Na <strong>Ternium</strong>, estruturei e conduzi workshops sobre <strong>tipos de assédio</strong> em ambiente industrial, traduzindo um tema delicado em exemplos claros, diálogo seguro e prevenção prática.
+                  </p>
+                </div>
+
+                <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+                  <p class="text-[12.5px] leading-snug text-slate-200">
+                    <strong class="text-[#76E342]">Fio condutor:</strong> seja em dados, processos ou temas humanos sensíveis, meu papel é gerar compreensão genuína sem ruído nem julgamento.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-span-6 relative flex items-center justify-center">
+                <svg viewBox="0 0 420 440" class="absolute inset-0 w-full h-full pointer-events-none">
+                  <circle cx="210" cy="220" r="195" fill="none" stroke="#00DCEB" stroke-width="0.8" stroke-dasharray="3 5" stroke-opacity="0.35"/>
+                  <path d="M35 65 L38 73 L46 76 L38 79 L35 87 L32 79 L24 76 L32 73 Z" fill="#76E342"/>
+                  <path d="M385 365 L388 373 L396 376 L388 379 L385 387 L382 379 L374 376 L382 373 Z" fill="#00DCEB"/>
+                </svg>
+
+                <div class="relative w-[385px] paper-texture text-[#10172B] p-6 rounded-xs torn-paper shadow-2xl -rotate-[1.2deg]">
+                  <div class="w-28 h-6 bg-[#00DCEB]/80 mx-auto -mt-8 mb-3 rotate-[2deg] shadow-xs"></div>
+
+                  <div class="flex items-center justify-between border-b border-[#D2C9B8] pb-2 mb-3">
+                    <span class="font-mono-tech text-[9.5px] font-bold text-[#254BCB]">CADERNO HUMANO // TEA & CULTURA</span>
+                    <span class="font-hand text-base text-[#D87919]">rigor + empatia</span>
+                  </div>
+
+                  <svg viewBox="0 0 340 245" class="w-full h-auto">
+                    <ellipse cx="170" cy="122" rx="145" ry="56" transform="rotate(-22 170 122)" fill="none" stroke="#254BCB" stroke-width="1.1" stroke-dasharray="4 3"/>
+                    <ellipse cx="170" cy="122" rx="145" ry="56" transform="rotate(22 170 122)" fill="none" stroke="#D87919" stroke-width="1.1"/>
+
+                    <line x1="170" y1="122" x2="72" y2="52" stroke="#10172B" stroke-width="1.3"/>
+                    <line x1="170" y1="122" x2="268" y2="52" stroke="#10172B" stroke-width="1.3"/>
+                    <line x1="170" y1="122" x2="72" y2="192" stroke="#10172B" stroke-width="1.3"/>
+                    <line x1="170" y1="122" x2="268" y2="192" stroke="#10172B" stroke-width="1.3"/>
+
+                    <circle cx="170" cy="122" r="38" fill="#10172B"/>
+                    <circle cx="170" cy="122" r="33" fill="none" stroke="#00DCEB" stroke-width="1.2"/>
+                    <text x="170" y="118" text-anchor="middle" fill="#F4F0E9" font-family="Oswald" font-size="13" font-weight="bold">PESSOA NO</text>
+                    <text x="170" y="134" text-anchor="middle" fill="#00DCEB" font-family="Oswald" font-size="13" font-weight="bold">CENTRO</text>
+
+                    <rect x="12" y="26" width="118" height="44" rx="8" fill="#E9E2D5" stroke="#254BCB" stroke-width="1.4"/>
+                    <text x="71" y="45" text-anchor="middle" fill="#10172B" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold">Neurociência & TEA</text>
+                    <text x="71" y="59" text-anchor="middle" fill="#254BCB" font-family="Plus Jakarta Sans" font-size="9">Didática e inclusão</text>
+
+                    <rect x="210" y="26" width="118" height="44" rx="8" fill="#E9E2D5" stroke="#D87919" stroke-width="1.4"/>
+                    <text x="269" y="45" text-anchor="middle" fill="#10172B" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold">Workshop Assédio</text>
+                    <text x="269" y="59" text-anchor="middle" fill="#D87919" font-family="Plus Jakarta Sans" font-size="9">Ternium · Prevenção</text>
+
+                    <rect x="12" y="174" width="118" height="44" rx="8" fill="#E9E2D5" stroke="#10172B" stroke-width="1.4"/>
+                    <text x="71" y="193" text-anchor="middle" fill="#10172B" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold">Escuta Segura</text>
+                    <text x="71" y="207" text-anchor="middle" fill="#10172B" font-family="Plus Jakarta Sans" font-size="9">Diálogo sem tabu</text>
+
+                    <rect x="210" y="174" width="118" height="44" rx="8" fill="#10172B"/>
+                    <text x="269" y="193" text-anchor="middle" fill="#76E342" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold">Impacto Cultural</text>
+                    <text x="269" y="207" text-anchor="middle" fill="#F4F0E9" font-family="Plus Jakarta Sans" font-size="9">Compreensão real</text>
+                  </svg>
+
+                  <div class="mt-2 pt-2 border-t border-[#D2C9B8] flex items-center justify-between">
+                    <span class="font-hand text-lg text-[#254BCB]">“traduzir temas difíceis é um ato de cuidado”</span>
+                    <span class="text-[#D87919] text-sm">✦</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.14em] text-slate-400 z-10">
+              <span>PROJETO AUTORAL & CULTURA // SENSIBILIDADE & RIGOR</span>
+              <span class="text-[#F4F0E9]">13 / 14</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: "14",
+        isProto: false,
+        theme: "dark",
+        shortTitle: "Encerramento & Contatos",
+        notePalette: "Retorno ao Azul-Marinho Profundo (#10172B) da capa, fechando o ciclo orbital com Ciano Elétrico (#00DCEB), Laranja Queimado (#D87919) e Verde-Limão (#76E342).",
+        noteRationale: "Cria sensação de fechamento de ciclo editorial: a constelação orbital da capa retorna para conectar o convite final e os canais diretos de contato.",
+        noteFixes: "Fechamento do deck de 14 slides.",
+        render: () => `
+          <div class="w-full h-full cosmos-texture text-[#F4F0E9] p-12 flex flex-col justify-between relative overflow-hidden slide-fade">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5 z-10">
+              <span class="font-mono-tech text-[10.5px] tracking-[0.16em] text-[#00DCEB] font-bold">OBS.14 // FECHAMENTO DE CICLO & PRÓXIMOS PASSOS</span>
+              <span class="font-mono-tech text-[10.5px] tracking-[0.14em] text-slate-400">THAIANNY PACHECO · 2026</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 items-center my-auto z-10">
+              <div class="col-span-8 pr-4">
+                <span class="font-hand text-3xl text-[#76E342] block mb-2">vamos conectar ideias, dados e pessoas? ✦</span>
+
+                <h2 class="font-display text-[92px] leading-[0.87] font-bold text-[#F4F0E9] mb-6">
+                  BORA TIRAR<br/>IDEIAS DO <span class="text-[#00DCEB]">RUÍDO?</span>
+                </h2>
+
+                <div class="w-full h-[3px] bg-[#D87919] rounded-full mb-5"></div>
+
+                <p class="text-[18px] leading-relaxed text-[#F4F0E9]/90 mb-8 max-w-xl">
+                  Aberta a projetos e oportunidades em <strong>Business Analysis</strong>, <strong>Executive Presentations</strong>, <strong>Data Storytelling</strong> e <strong>Process Improvement</strong>.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3.5">
+                  <div class="p-4 rounded-xl bg-[#18223E] border border-white/15">
+                    <span class="font-mono-tech text-[9.5px] text-[#00DCEB] block mb-1">ATUAÇÃO</span>
+                    <div class="text-sm font-semibold text-[#F4F0E9]">Brasil & Internacional</div>
+                  </div>
+
+                  <a href="https://linkedin.com/in/thaianny-pacheco" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-[#18223E] hover:bg-[#254BCB]/40 border border-[#00DCEB]/35 transition-colors block">
+                    <span class="font-mono-tech text-[9.5px] text-[#00DCEB] block mb-1">LINKEDIN ↗</span>
+                    <div class="text-xs font-semibold text-[#F4F0E9] truncate">linkedin.com/in/thaianny-pacheco</div>
+                  </a>
+
+                  <a href="mailto:thaiannymota22@gmail.com" class="p-4 rounded-xl bg-[#18223E] hover:bg-[#D87919]/30 border border-[#D87919]/45 transition-colors block">
+                    <span class="font-mono-tech text-[9.5px] text-[#D87919] block mb-1">E-MAIL ↗</span>
+                    <div class="text-xs font-semibold text-[#F4F0E9] truncate">thaiannymota22@gmail.com</div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="col-span-4 flex items-center justify-center">
+                <svg viewBox="0 0 300 340" class="w-full h-auto overflow-visible">
+                  <circle cx="150" cy="170" r="135" fill="none" stroke="#00DCEB" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="3 5"/>
+                  <circle cx="150" cy="170" r="95" fill="none" stroke="#254BCB" stroke-width="1.2"/>
+                  <ellipse cx="150" cy="170" rx="130" ry="48" transform="rotate(-35 150 170)" fill="none" stroke="#00DCEB" stroke-width="1.3"/>
+                  <ellipse cx="150" cy="170" rx="130" ry="48" transform="rotate(35 150 170)" fill="none" stroke="#D87919" stroke-width="1.1"/>
+                  <circle cx="150" cy="170" r="16" fill="#10172B" stroke="#76E342" stroke-width="2"/>
+                  <circle cx="150" cy="170" r="4" fill="#D87919"/>
+                  <path d="M245 45 L248 53 L256 56 L248 59 L245 67 L242 59 L234 56 L242 53 Z" fill="#00DCEB"/>
+                  <path d="M55 275 L57 281 L63 283 L57 285 L55 291 L53 285 L47 283 L53 281 Z" fill="#76E342"/>
+                  <text x="150" y="325" text-anchor="middle" fill="#00DCEB" font-family="JetBrains Mono" font-size="9" opacity="0.8">FIM DE ÓRBITA · PRONTO PARA EXECUTAR</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3.5 border-t border-white/10 font-mono-tech text-[10px] tracking-[0.14em] text-slate-400 z-10">
+              <span>ENTRE ÓRBITAS // PORTFÓLIO THAIANNY PACHECO</span>
+              <span class="text-[#F4F0E9]">14 / 14</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIEWER STATE & NAVIGATION LOGIC
+    // =========================================================================
+    let viewMode = 'full';
+    let activeSlideNum = '01';
+    let notesOpen = false;
+
+    function getVisibleSlides() {
+      return viewMode === 'proto'
+        ? SLIDES_DATA.filter(s => s.isProto)
+        : SLIDES_DATA;
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnProto = document.getElementById('btn-mode-proto');
+      const btnFull = document.getElementById('btn-mode-full');
+
+      if (btnProto && btnFull) {
+        if (mode === 'proto') {
+          btnProto.className = "px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-[#254BCB] text-white shadow-sm";
+          btnFull.className = "px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-300 hover:text-white";
+          const visible = getVisibleSlides();
+          if (!visible.some(s => s.num === activeSlideNum)) {
+            activeSlideNum = visible[0].num;
+          }
+        } else {
+          btnFull.className = "px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-[#254BCB] text-white shadow-sm";
+          btnProto.className = "px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-300 hover:text-white";
+        }
+      }
+
+      renderViewer();
+    }
+
+    function selectSlide(num) {
+      activeSlideNum = num;
+      renderViewer();
+    }
+
+    function prevSlide() {
+      const list = getVisibleSlides();
+      const idx = list.findIndex(s => s.num === activeSlideNum);
+      if (idx > 0) {
+        activeSlideNum = list[idx - 1].num;
+        renderViewer();
+      }
+    }
+
+    function nextSlide() {
+      const list = getVisibleSlides();
+      const idx = list.findIndex(s => s.num === activeSlideNum);
+      if (idx < list.length - 1) {
+        activeSlideNum = list[idx + 1].num;
+        renderViewer();
+      }
+    }
+
+    function toggleNotesDrawer() {
+      notesOpen = !notesOpen;
+      const drawer = document.getElementById('notes-drawer');
+      const btn = document.getElementById('btn-toggle-notes');
+      if (drawer && btn) {
+        if (notesOpen) {
+          drawer.classList.remove('hidden');
+          drawer.classList.add('flex');
+          btn.classList.add('border-[#00DCEB]', 'bg-[#254BCB]/30');
+        } else {
+          drawer.classList.add('hidden');
+          drawer.classList.remove('flex');
+          btn.classList.remove('border-[#00DCEB]', 'bg-[#254BCB]/30');
+        }
+      }
+      setTimeout(fitSlideToStage, 20);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function renderViewer() {
+      const visible = getVisibleSlides();
+      const currentIdx = visible.findIndex(s => s.num === activeSlideNum);
+      const slide = visible[currentIdx >= 0 ? currentIdx : 0];
+      activeSlideNum = slide.num;
+
+      const slideRoot = document.getElementById('slide-root');
+      if (slideRoot) {
+        slideRoot.innerHTML = slide.render();
+      }
+
+      const slideIndicator = document.getElementById('slide-indicator');
+      if (slideIndicator) {
+        slideIndicator.textContent =
+          viewMode === 'proto'
+            ? `SLIDE ${slide.num} (${currentIdx + 1}/${visible.length} PROTÓTIPO)`
+            : `${slide.num} / ${SLIDES_DATA.length}`;
+      }
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      if (btnPrev) btnPrev.disabled = currentIdx <= 0;
+      if (btnNext) btnNext.disabled = currentIdx >= visible.length - 1;
+
+      const noteTitle = document.getElementById('note-slide-title');
+      const notePalette = document.getElementById('note-palette');
+      const noteRationale = document.getElementById('note-rationale');
+      const noteFixes = document.getElementById('note-fixes');
+      if (noteTitle) noteTitle.textContent = `${slide.num}. ${slide.shortTitle}`;
+      if (notePalette) notePalette.textContent = slide.notePalette;
+      if (noteRationale) noteRationale.textContent = slide.noteRationale;
+      if (noteFixes) noteFixes.textContent = slide.noteFixes;
+
+      const footer = document.getElementById('studio-footer');
+      if (footer) {
+        footer.innerHTML = visible.map(item => {
+          const isActive = item.num === activeSlideNum;
+          const bgClass = item.theme === 'dark' ? 'bg-[#10172B] text-[#F4F0E9]' : 'bg-[#F4F0E9] text-[#10172B]';
+          const ringClass = isActive
+            ? 'ring-2 ring-[#00DCEB] scale-[1.03] shadow-lg'
+            : 'opacity-70 hover:opacity-100 border border-white/15';
+
+          return `
+            <button type="button" onclick="selectSlide('${item.num}')" class="h-14 w-36 rounded-lg p-2 flex flex-col justify-between text-left shrink-0 transition-all relative ${bgClass} ${ringClass}">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono-tech text-[10px] font-bold ${item.theme === 'dark' ? 'text-[#00DCEB]' : 'text-[#254BCB]'}">${item.num}</span>
+                ${item.isProto ? `<span class="w-1.5 h-1.5 rounded-full bg-[#76E342]" title="Slide-chave do Protótipo"></span>` : ''}
+              </div>
+              <div class="text-[11px] font-semibold leading-tight truncate w-full">
+                ${item.shortTitle}
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      fitSlideToStage();
+    }
+
+    function fitSlideToStage() {
+      const stage = document.getElementById('stage-container');
+      const scaler = document.getElementById('slide-scaler');
+      if (!stage || !scaler) return;
+
+      const padX = window.innerWidth < 768 ? 24 : 88;
+      const padY = window.innerWidth < 768 ? 36 : 48;
+      const availW = Math.max(280, stage.clientWidth - padX);
+      const availH = Math.max(210, stage.clientHeight - padY);
+
+      const scale = Math.min(availW / 1024, availH / 768, 1.15);
+      scaler.style.transform = `scale(${scale})`;
+    }
+
+    window.setViewMode = setViewMode;
+    window.selectSlide = selectSlide;
+    window.prevSlide = prevSlide;
+    window.nextSlide = nextSlide;
+    window.toggleNotesDrawer = toggleNotesDrawer;
+    window.toggleFullscreen = toggleFullscreen;
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    window.addEventListener('resize', fitSlideToStage);
+    document.addEventListener('fullscreenchange', fitSlideToStage);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderViewer);
+    } else {
+      renderViewer();
+    }
+  </script>
+</body>
+</html>
